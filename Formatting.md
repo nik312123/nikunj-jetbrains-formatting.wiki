@@ -83,7 +83,7 @@ For simple one-line statements, however, the brackets should still be included, 
 ```java
 //Good
 if(x) {
-	statement;
+    statement;
 }
 
 //Bad
