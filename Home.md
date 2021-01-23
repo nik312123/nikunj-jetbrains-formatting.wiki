@@ -15,6 +15,8 @@ All class fields, method variables, and methods themselves should use camelCase 
 
 `static final` variables should use UPPER_SNAKE_CASE like in 3.
 
+(The above is checked by the CheckStyle profile below when run.)
+
 In code, acronyms should be treated as words. For example:
 
 BAD:
@@ -30,8 +32,6 @@ asciiCode
 String url
 getElementById
 ```
-
-(The above is checked by the CheckStyle profile below when run.)
 
 Also, please be sure to name your variables appropriately (e.g. If you're using two numbers in a method, naming them `num1` and `num2` or `n1` and `n2` is vague in the majority of cases and is not friendly to look at).
 
