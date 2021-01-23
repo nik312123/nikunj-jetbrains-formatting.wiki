@@ -1,4 +1,3 @@
-# Formatting
 Formatting is an important thing to do to keep all code organized. The following formatting is what will be taken into consideration when making code.
 
 In addition, please apply the provided code style profile before committing any code.
