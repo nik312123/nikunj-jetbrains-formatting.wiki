@@ -282,9 +282,9 @@ If you use `Scanner`, close it when done using the `Scanner.close()`.
 
 The keyword 'this' should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html).
 
-[Here is the formatting profile that can be used in IntelliJ.](Nikunj.xml)
+[Here is the formatting profile that can be used in IntelliJ.](../blob/master/Nikunj%20Checks.xml)
 
-[Here is the CheckStyle profile that can be used in IntelliJ](Nikunj%20Checks.xml)
+[Here is the CheckStyle profile that can be used in IntelliJ](../blob/master/Nikunj%20Checks.xml)
 
 Note that the above profiles are **NOT** a substitute for the formatting specified above.
 
