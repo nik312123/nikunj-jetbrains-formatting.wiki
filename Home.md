@@ -286,6 +286,8 @@ The keyword 'this' should not be overused. Use it only when [necessary](https://
 
 [Here is the CheckStyle profile that can be used in IntelliJ](../blob/master/Nikunj%20Checks.xml)
 
+[Here is the Inspections profile that can be used in IntelliJ](../blob/master/Nikunj%20Inspections.xml)
+
 Note that the above profiles are **NOT** a substitute for the formatting specified above.
 
 If you may have an exception to the above rules or a confusing edge case, please contact Nikunj.
