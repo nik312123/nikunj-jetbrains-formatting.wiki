@@ -280,7 +280,7 @@ Whenever possible, ensure type safety.
 
 If you use `Scanner`, close it when done using the `Scanner.close()`.
 
-The keyword 'this' should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, and setters, and only use it in those if the parameters are named the same.)
+The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, and setters, and only use it in those if the parameters are named the same.)
 
 [Here is the formatting profile that can be used in IntelliJ.](../blob/master/Nikunj%20Checks.xml)
 
