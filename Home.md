@@ -174,7 +174,7 @@ Multiline comments should generally be written like the following:
  */
 ```
 
-Do not add comments if the code explains what is going on well enough (prevents comment spam). Do add comments where the code may not be decipherable at first glance to someone reading the code such as Dr. Watters or a student not on this team.
+Do not add comments if the code explains what is going on well enough (prevents comment spam). Do add comments where the code may not be decipherable at first glance to a developer who has not seen the codebase before.
 
 Use JavaDoc comments /** */ when documenting all class fields, all methods, all classes, and all constructors.
 
