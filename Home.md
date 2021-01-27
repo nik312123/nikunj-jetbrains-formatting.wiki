@@ -8,12 +8,15 @@ Here are the kinds of cases used and examples of them:
 1. UpperCamelCase/PascalCase: `HelloWorld`
 2. camelCase: `helloWorld`
 3. UPPER_SNAKE_CASE: `HELLO_WORLD`
+4. kebab-case: `hello-world`
 
 Classes (and therefore constructors) should use UpperCamelCase/PascalCase like in 1.
 
 All class fields, method variables, and methods themselves should use camelCase like in 2.
 
 `static final` variables should use UPPER_SNAKE_CASE like in 3.
+
+All branch names should use kebab-case like in 4.
 
 (The above is checked by the CheckStyle profile below when run.)
 
