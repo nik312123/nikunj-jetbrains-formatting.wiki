@@ -246,7 +246,7 @@ Object myObj = new Object(new Object2(myObj3));
 
 ## Imports
 The import order isn't important. Let your IDE handle it when formatting.
-Avoid using `static` imports of methods. It causes confusion when trying to read code and trying to identify a method call. (Static imports of classes are often fine for the case where a static class is nested in a parent class.)
+Avoid using `static` imports of methods. It causes confusion when trying to read code and trying to identify a method call.
 
 Do NOT use wildcard imports. (e.g. Do not do import `java.util.*`)
 
