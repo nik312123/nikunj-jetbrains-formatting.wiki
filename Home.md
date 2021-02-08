@@ -306,11 +306,63 @@ Object myObj = new Object(new Object2(myObj3));
 
 12.7 In the constructor of a class, do not pass `this` to any methods.
 
-[Here is the formatting profile that can be used in IntelliJ.](../blob/master/Nikunj%20Checks.xml)
+[Here is the code style profile that can be used in IntelliJ.](../blob/master/Nikunj.xml)
+
+To add the code style profile to a project, do the following:
+
+1. Download the above code style profile to any location of your choice
+2. Open IntelliJ IDEA
+3. Open the project to which you wish to add the profile
+4. In the menu bar, do the following:
+* On Windows and Ubuntu, go to File → Settings
+* On macOS, go to IntelliJ IDEA → Preferences
+5. Go to Editor → Code Style → Java
+6. In the "Scheme" field dropdown, change the scheme to "Project"
+7. Click the cog to the right of the "Scheme" field, click "Import Scheme," and click "IntelliJ IDEA code style XML"
+8. Navigate to the profile you downloaded in step 1, and select it for importing
+9. Once it has been imported, click "OK"
 
 [Here is the CheckStyle profile that can be used in IntelliJ](../blob/master/Nikunj%20Checks.xml)
 
+To add the CheckStyle profile to a project, do the following:
+
+1. Download the above CheckStyle profile to any location of your choice
+2. Open IntelliJ IDEA
+3. In the menu bar, do the following:
+* On Windows and Ubuntu, go to File → Settings
+* On macOS, go to IntelliJ IDEA → Preferences
+4. Go to Plugins
+5. Select the "Marketplace" tab
+6. Search CheckStyle-IDEA
+7. If applicable, click "Search in Marketplace"
+8. Click the "Install" button on the plugin that comes up by Jamie Shiell with over 3.7M downloads
+9. Click OK, and restart your IDE
+10. Repeat step 2
+11. Open the project to which you wish to add the profile
+12. Go to Tools → Checkstyle
+13. Click the checkbox "Treat Checkstyle errors as warnings"
+14. Click the + button directly underneath "Configuration File"
+15. Put "Nikunj Checks" without quotes into the Description box
+16. Click the "Browse" button, navigate to the file downloaded in step 1, and select it for importing
+17. Click the "Next" button
+18. Click the "OK" button in the pop-up window once it says that no errors have been found
+19. Click the "OK" button in the preferences/settings window
+
 [Here is the Inspections profile that can be used in IntelliJ](../blob/master/Nikunj%20Inspections.xml)
+
+To add the inspections profile to a project, do the following:
+
+1. Download the above inspections profile to any location of your choice
+2. Open IntelliJ IDEA
+3. Open the project to which you wish to add the profile
+4. In the menu bar, do the following:
+* On Windows and Ubuntu, go to File → Settings
+* On macOS, go to IntelliJ IDEA → Preferences
+5. Go to Editor → Inspections
+6. In the "Profile" field dropdown, change the profile to "Project Default"
+7. Click the cog to the right of the "Scheme" field, and click "Import Profile"
+8. Navigate to the profile you downloaded in step 1, and select it for importing
+9. Once it has been imported, click "OK"
 
 Note that the above profiles are **NOT** a substitute for the formatting specified above.
 
