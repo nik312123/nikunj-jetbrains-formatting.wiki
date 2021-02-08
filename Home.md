@@ -1,26 +1,26 @@
 # Formatting
-Formatting is an important thing to do to keep all code organized. The following formatting is what will be taken into consideration when making code.
+Standardized formatting is important in keeping code organized and consistent. The following formatting is what will be taken into consideration when making code.
 
-In addition, please apply the provided code style profile before committing any code.
+**In addition, please apply the provided code style profile before every commit.**
 
-## Naming Conventions
-Here are the kinds of cases used and examples of them:
+## 1. Naming Conventions
+Here are the conventions used and examples of them:
 1. UpperCamelCase/PascalCase: `HelloWorld`
 2. camelCase: `helloWorld`
 3. UPPER_SNAKE_CASE: `HELLO_WORLD`
 4. kebab-case: `hello-world`
 
-Classes (and therefore constructors) should use UpperCamelCase/PascalCase like in 1.
+1.1 Classes (and therefore constructors) should use UpperCamelCase/PascalCase like in a.
 
-All class fields, method variables, and methods themselves should use camelCase like in 2.
+1.2 All class fields, method variables, and methods themselves should use camelCase like in b.
 
-`static final` variables should use UPPER_SNAKE_CASE like in 3.
+1.3 `static final` variables should use UPPER_SNAKE_CASE like in c (overrides 1.2).
 
-All branch names should use kebab-case like in 4.
+1.4 All branch names should use kebab-case like in d.
 
-(The above is checked by the CheckStyle profile below when run.)
+(1.1 – 1.3 is checked by the CheckStyle profile below when run.)
 
-In code, acronyms should be treated as words. For example:
+1.5 In code, acronyms should be treated as words. For example:
 
 BAD:
 ```java
@@ -36,12 +36,12 @@ String url
 getElementById
 ```
 
-Also, please be sure to name your variables appropriately (e.g. If you're using two numbers in a method, naming them `num1` and `num2` or `n1` and `n2` is vague in the majority of cases and is not friendly to look at).
+1.6 Also, please be sure to name your variables appropriately (e.g. If you're using two numbers in a method, naming them `num1` and `num2` or `n1` and `n2` is vague in the majority of cases and is not friendly to look at).
 
-## Spacing
+## 2. Spacing
 The provided code style profile takes care of the majority of spacing-related concerns when applied.
 
-However, you must ensure that you have reasonable line breaks in code for human readability.
+2.1 However, you must ensure that you have reasonable line breaks in code for human readability.
 
 ```java
 //Good
@@ -79,10 +79,10 @@ public void draw(final Graphics g) {
 }
 ```
 
-## Brackets
+## 3. Brackets
 For the most part, the provided code style profile takes care of the majority of bracket-related concerns when applied.
 
-For simple one-line statements, however, the brackets should still be included, and the brackets should be on lines independent from the code. This mainly applies to conditionals (`if`, `else if`, `else`) and loops (`while`, `for`).
+3.1 For simple one-line statements, however, the brackets should still be included, and the brackets should be on lines independent from the code. This mainly applies to conditionals (`if`, `else if`, `else`) and loops (`while`, `for`).
 
 ```java
 //Good
@@ -98,8 +98,12 @@ if(x) { statement; }
 if(x) {statement;}
 ```
 
-## Visual Simplicity
-Just as a general note, code should be made in such a way that it is readable. Although, ridiculous lengths do not need to be taken to make code readable.
+## 4. Visual Simplicity
+4.1 Just as a general note, code should be made in such a way that it is readable. Although, ridiculous lengths do not need to be taken to make code readable.
+
+4.2 The ternary operator should only be used if the subexpressions are simple, short, and easy-to-read statements
+
+4.3 The ternary operator should not be nested
 
 ```java
 //Acceptable
@@ -112,7 +116,7 @@ public static type example() {
     }
 }
 
-//Acceptable
+//Acceptable (and preferred over the previous example)
 public static type example() {
     if(conditional) {
         return x;
@@ -136,11 +140,13 @@ public static type example() {
 }
 ```
 
-### Conditional Line Continuation
+### 5. Conditional Line Continuation
 
-If the number of conditionals exceeds three and the line containing the conditionals looks quite long, you may consider using line continuation to have the conditionals take up multiple lines.
+5.1 If the number of conditionals exceeds three and the line containing the conditionals looks quite long, you may consider using line continuation to have the conditionals take up multiple lines.
 
-One-line conditional lines for cases where you should use line continuation is unacceptable, and putting conditions on multiple lines where one line should suffice is unacceptable.
+5.2 One-line conditional lines for cases where you should use line continuation is unacceptable.
+
+5.3 Putting conditions on multiple lines where one line should suffice is unacceptable.
 
 ```java
 //Acceptable if conditionals are not too long
@@ -156,12 +162,14 @@ if(conditional1 &&
 }
 ```
 
-## Commenting
-You must comment all of your code using // when you are making a one-line comment and /* */ when making a multiline comment.
+## 6. Commenting
+6.1 You must comment all of your code using // when you are making a one-line comment and /* */ when making a multiline comment.
 
-Generally, single line comments should be **on their own line** rather than to the right of a statement. Additionally, they should start without a space after the double slash.
+6.2 Generally, single-line comments should be **on their own line** rather than to the right of a statement.
 
-Multiline comments should generally be written like the following:
+6.3 Additionally, single-line comments should not have a space after the double slash.
+
+6.4 Multiline comments should generally be written like the following:
 
 ```java
 //Good
@@ -177,17 +185,25 @@ Multiline comments should generally be written like the following:
  */
 ```
 
-Do not add comments if the code explains what is going on well enough (prevents comment spam). Do add comments where the code may not be decipherable at first glance to a developer who has not seen the codebase before.
+6.5 Do not add comments if the code explains what is going on well enough (prevents comment spam).
 
-Use JavaDoc comments /** */ when documenting all class fields, all methods, all classes, and all constructors.
+6.6 Do add comments where the code may not be decipherable at first glance to a developer who has not seen the codebase before.
 
-Be sure to always use `@param`, `@return`, and `@throws` if applicable. (Often, `@param` and `@return` is automatically populated when you start a JavaDoc comment. `@throws` may not be, however.)
+6.7 Use JavaDoc comments /** */ to documenting all class fields, all methods, all classes, and all constructors.
+
+* 6.7a This is not required (and likely should not be used) for unit tests.
+
+6.8 Be sure to always use `@param`, `@return`, and `@throws` if applicable. (Often, `@param` and `@return` is automatically populated when you start a JavaDoc comment. `@throws` may not be, however.)
 
 * `@param` is used to explain what a parameter represents
 * `@return` explains what a method returns
-* `@throws` explains what exceptions a method can throw
+* `@throws` explains what exceptions a method can throw and why they are thrown
 
-The parameters should be listed in the order the parameters are taken into the method (done automatically by IntelliJ). Also, the spacing after the `@param` tags should align their corresponding descriptions (done by the code style profile when applied)
+6.9 The parameters should be listed in the order the parameters are taken into the method (done automatically by IntelliJ).
+
+6.10 The order of tags should be `@param`, then `@return`, and finally `@throws` if applicable.
+
+6.11 Also, the spacing after the `@param` tags should align their corresponding descriptions (done by the code style profile when applied).
 
 ```java
 //Good (Note how the description of the method is generic)
@@ -227,8 +243,8 @@ public static String name(final String firstName, final Character middleInitial,
 } //Comments everywhere!
 ```
 
-## Chaining Objects
-Simply put, do not have more than two levels of object creation nested.
+## 7. Chaining Objects
+7.1 Simply put, do not have more than two levels of object creation nested.
 
 ```java
 //Bad
@@ -244,46 +260,51 @@ Object3 myObj3 = new Object3(1, 5);
 Object myObj = new Object(new Object2(myObj3));
 ```
 
-## Imports
-The import order isn't important. Let your IDE handle it when formatting.
-Avoid using `static` imports of methods. It causes confusion when trying to read code and trying to identify a method call.
+## 8. Imports
+8.1 The import order isn't important. Let your IDE handle it when formatting.
 
-Do NOT use wildcard imports. (e.g. Do not do import `java.util.*`)
+8.2 Avoid using `static` imports of methods. It causes confusion when trying to read code and trying to identify a method call.
 
-## Sleeping
-Use `TimeUnit` sleep methods over `Thread.sleep()` due to readability.
+8.3 Do NOT use wildcard imports. (e.g. Do not do import `java.util.*`)
 
-On that note, do not use sleeping in programs where timing is key. Sleeping is only when an approximate delay is necessary.
+## 9. Sleeping
+9.1 Use `TimeUnit` sleep methods over `Thread.sleep()` due to readability.
 
-Additionally, do not use sleeping in cases where it will delay the whole code. Use threads or timers instead.
+9.2 On that note, do not use sleeping in programs where timing is key. Sleeping is only when an approximate delay is necessary.
 
-## Final
+9.3 Additionally, do not use sleeping in cases where it will delay the whole code. Use threads or timers instead.
 
-Classes that only have private constructors should be declared `final`.
-Parameters that never have their value changed should be declared `final`.
-Local variables that never have their value changed should be declared `final`, including in for-each loops.
+## 10. Final
+
+10.1 Classes that only have private constructors should be declared `final`.
+
+10.2 Parameters that never have their value changed should be declared `final`.
+
+10.3 Local variables that never have their value changed should be declared `final`, including in for-each loops.
 
 (The above is checked by the CheckStyle profile below when run.)
 
-## Miscellaneous Bad Practice
-If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
+## 11. Miscellaneous Bad Practice
+11.1 If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
 
-If you override the `equals()` method in your class, always check if an argument is `null` unless you somehow prevent it in the constructor. Additionally, if `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating these, though some of the above rules will need to be applied to maintain formatting integrity.)
+11.2 If you override the `equals()` method in your class, always check if an argument is `null` unless you somehow prevent it in the constructor. Additionally, if `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating these, though some of the above rules will need to be applied to maintain formatting integrity.)
 
-If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
+11.3 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
 
-## Other
-Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. The exception is anonymous classes. Otherwise, make the class separately.
+## 12. Other
+12.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. The exception is anonymous classes. Otherwise, make the class separately.
 
-If a method overrides a super method, annotate it with `@Override` (like `toString`).
+12.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
 
-We will use post-increment and post-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
+12.3 We will use post-increment and post-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
 
-Whenever possible, ensure type safety.
+12.4 Whenever possible, ensure type safety.
 
-If you use `Scanner`, close it when done using the `Scanner.close()`.
+12.5 If you use `Scanner` or another construct related to I/O, close it where applicable (e.g. `Scanner.close()`).
 
-The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, and setters, and only use it in those if the parameters are named the same.)
+12.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same.)
+
+12.7 In the constructor of a class, do not pass `this` to any methods.
 
 [Here is the formatting profile that can be used in IntelliJ.](../blob/master/Nikunj%20Checks.xml)
 
