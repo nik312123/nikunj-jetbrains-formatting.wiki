@@ -306,6 +306,8 @@ Object myObj = new Object(new Object2(myObj3));
 
 12.7 In the constructor of a class, do not pass `this` to any methods.
 
+## Adding Profiles
+
 [Here is the code style profile that can be used in IntelliJ.](../blob/master/Nikunj.xml)
 
 To add the code style profile to a project, do the following:
