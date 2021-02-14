@@ -155,9 +155,9 @@ if(conditional1 && conditional2 || conditional3) {
 }
 
 //Acceptable if conditionals are too long to fit on a line
-if(conditional1 &&
-   conditional2 ||
-   conditional3) {
+if(conditional1
+   && conditional2
+   || conditional3) {
     //code
 }
 ```
