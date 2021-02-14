@@ -368,4 +368,4 @@ To add the inspections profile to a project, do the following:
 
 Note that the above profiles are **NOT** a substitute for the formatting specified above.
 
-If you may have an exception to the above rules or a confusing edge case, please contact Nikunj.
+If you may have an exception to the above rules or a confusing edge case, please contact Nikunj at [chawl025@umn.edu](mailto:chawl025@umn.edu).
