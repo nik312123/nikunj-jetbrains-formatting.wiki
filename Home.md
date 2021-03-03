@@ -284,27 +284,45 @@ Object myObj = new Object(new Object2(myObj3));
 
 (The above is checked by the CheckStyle profile below when run.)
 
-## 11. Miscellaneous Bad Practice
-11.1 If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
+##11. Testing with JUnit
 
-11.2 If you override the `equals()` method in your class, always check if an argument is `null` unless you somehow prevent it in the constructor. Additionally, if `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating these, though some of the above rules will need to be applied to maintain formatting integrity.)
+11.1 Testing class should end with `Test`.
 
-11.3 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
+11.2 If the testing class is for a specific class `ClassName`, then the testing class should be named `ClassNameTest`.
 
-## 12. Other
-12.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. The exception is anonymous classes. Otherwise, make the class separately.
+11.3 If testing some method `methodName` in a testing class, then the testing method should be named `testMethodName`
 
-12.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
+11.4 The testing class should be package-private and final (e.g. `final class ClassNameTest`)
 
-12.3 We will use post-increment and post-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
+11.5 The testing class should have a private constructor with no arguments and no constructor body to prevent instantiation (e.g. `private ClassName() {}`)
 
-12.4 Whenever possible, ensure type safety.
+11.6 Test should not involve random elements. Rather, they should be specifically chosen to account for general and edge cases with a decent breadth across possible situations.
 
-12.5 If you use `Scanner` or another construct related to I/O, close it where applicable (e.g. `Scanner.close()`).
+11.7 Test classes should be put in the `test/org/team19` directory (represented as `test` → `org.team19` in IntelliJ).
 
-12.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same.)
+11.8 If your test class (e.g. `ClassNameTest`) requires the testing of files or directories, then a directory should be created under `test-resources` with the lowercase form of the class name (e.g. `ClassNameTest` → `test-resources/classNameTest`. This is where your class' test files can be stored.
 
-12.7 In the constructor of a class, do not pass `this` to any methods.
+## 12. Miscellaneous Bad Practice
+12.1 If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
+
+12.2 If you override the `equals()` method in your class, always check if an argument is `null` unless you somehow prevent it in the constructor. Additionally, if `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating these, though some of the above rules will need to be applied to maintain formatting integrity.)
+
+12.3 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
+
+## 13. Other
+13.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. The exception is anonymous classes. Otherwise, make the class separately.
+
+13.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
+
+13.3 We will use post-increment and post-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
+
+13.4 Whenever possible, ensure type safety.
+
+13.5 If you use `Scanner` or another construct related to I/O, close it where applicable (e.g. `Scanner.close()`).
+
+13.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same.)
+
+13.7 In the constructor of a class, do not pass `this` to any methods.
 
 ## Adding Profiles
 
