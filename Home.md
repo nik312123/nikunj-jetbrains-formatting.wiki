@@ -284,45 +284,136 @@ Object myObj = new Object(new Object2(myObj3));
 
 (The above is checked by the CheckStyle profile below when run.)
 
-##11. Testing with JUnit
+##11. Lambda Expressions
 
-11.1 Testing class should end with `Test`.
+11.1 Do not recreate lambda expressions for functions that already exist (e.g. `Integer::compareTo`). IntelliJ will often tell you if this is the case.
 
-11.2 If the testing class is for a specific class `ClassName`, then the testing class should be named `ClassNameTest`.
+```java
+//Bad
+public static int sumIntList(final List<Integer> lst) {
+    return lst.stream().reduce(0, (n1, n2) -> n1 + n2);
+}
 
-11.3 If testing some method `methodName` in a testing class, then the testing method should be named `testMethodName`
+//Good
+public static int sumIntList(final List<Integer> lst) {
+    return lst.stream().reduce(0, Integer::sum);
+}
+```
 
-11.4 The testing class should be package-private and final (e.g. `final class ClassNameTest`)
+11.2 Do not add type information to lambdas unless required.
 
-11.5 The testing class should have a private constructor with no arguments and no constructor body to prevent instantiation (e.g. `private ClassName() {}`)
+```java
+//Bad
+public static int productIntList(final List<Integer> lst) {
+    return lst.stream().reduce(0, (Integer n1, Integer n2) -> n1 * n2);
+}
 
-11.6 Test should not involve random elements. Rather, they should be specifically chosen to account for general and edge cases with a decent breadth across possible situations.
+//Good
+public static int productIntList(final List<Integer> lst) {
+    return lst.stream().reduce(0, (n1, n2) -> n1 * n2);
+}
+```
 
-11.7 Test classes should be put in the `test/org/team19` directory (represented as `test` → `org.team19` in IntelliJ).
+11.3 Single-parameter lambdas should not have parentheses unless type information is required
 
-11.8 If your test class (e.g. `ClassNameTest`) requires the testing of files or directories, then a directory should be created under `test-resources` with the lowercase form of the class name (e.g. `ClassNameTest` → `test-resources/classNameTest`. This is where your class' test files can be stored.
+```java
+//Bad
+public static List<Character> intStreamToCharStream(final List<Integer> lst) {
+    return lst.stream().map((v) -> (char) v.intValue()).collect(Collectors.toList());
+}
 
-## 12. Miscellaneous Bad Practice
-12.1 If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
+//Good
+public static List<Character> intStreamToCharStream(final List<Integer> lst) {
+    return lst.stream().map(v -> (char) v.intValue()).collect(Collectors.toList());
+}
+```
 
-12.2 If you override the `equals()` method in your class, always check if an argument is `null` unless you somehow prevent it in the constructor. Additionally, if `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating these, though some of the above rules will need to be applied to maintain formatting integrity.)
+11.4 If the return for a lambda can be made in one simple statement, then do not use brackets. Conversely, if a lambda expression can be made in one very complex or long statement, then breaking it down with brackets or into separate operations is preferred.
 
-12.3 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
+```java
+//Bad
+public static int productIntList(final List<Integer> lst) {
+    return lst.stream().reduce(0, (n1, n2) -> {
+        final int result = n1 * n2;
+        return result;
+    });
+}
 
-## 13. Other
-13.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. The exception is anonymous classes. Otherwise, make the class separately.
+//Bad
+public static int productIntList(final List<Integer> lst) {
+    return lst.stream().reduce(0, (n1, n2) -> {
+        return n1 * n2;
+    });
+}
 
-13.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
+//Good
+public static int productIntList(final List<Integer> lst) {
+    return lst.stream().reduce(0, (n1, n2) -> n1 * n2);
+}
 
-13.3 We will use post-increment and post-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
+//Bad
+public static List<Double> weirdFunction(final List<Integer> lst) {
+    return lst.stream().map(v -> Math.sqrt(Math.pow(v - 10, 3))).collect(Collectors.toList());
+}
 
-13.4 Whenever possible, ensure type safety.
+//Better but not good
+public static List<Double> weirdFunction(final List<Integer> lst) {
+    return lst.stream().map(v -> {
+        final int minusTen = v - 10;
+        final double cubed = Math.pow(v, 3);
+        return Math.sqrt(cubed);
+    }).collect(Collectors.toList());
+}
 
-13.5 If you use `Scanner` or another construct related to I/O, close it where applicable (e.g. `Scanner.close()`).
+//Good
+public static List<Double> weirdFunction(final List<Integer> lst) {
+    return lst.stream()
+        .map(v -> v - 10)
+        .map(v -> Math.pow(v, 3))
+        .map(Math::sqrt)
+        .collect(Collectors.toList());
+}
+```
 
-13.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same.)
+##12. Testing with JUnit
 
-13.7 In the constructor of a class, do not pass `this` to any methods.
+12.1 Testing class should end with `Test`.
+
+12.2 If the testing class is for a specific class `ClassName`, then the testing class should be named `ClassNameTest`.
+
+12.3 If testing some method `methodName` in a testing class, then the testing method should be named `testMethodName`
+
+12.4 The testing class should be package-private and final (e.g. `final class ClassNameTest`)
+
+12.5 The testing class should have a private constructor with no arguments and no constructor body to prevent instantiation (e.g. `private ClassName() {}`)
+
+12.6 Test should not involve random elements. Rather, they should be specifically chosen to account for general and edge cases with a decent breadth across possible situations.
+
+12.7 Test classes should be put in the `test/org/team19` directory (represented as `test` → `org.team19` in IntelliJ).
+
+12.8 If your test class (e.g. `ClassNameTest`) requires the testing of files or directories, then a directory should be created under `test-resources` with the lowercase form of the class name (e.g. `ClassNameTest` → `test-resources/classNameTest`. This is where your class' test files can be stored.
+
+## 13. Miscellaneous Bad Practice
+13.1 If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
+
+13.2 If you override the `equals()` method in your class, always check if an argument is `null` unless you somehow prevent it in the constructor. Additionally, if `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating these, though some of the above rules will need to be applied to maintain formatting integrity.)
+
+13.3 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
+
+## 14. Other
+14.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. The exception is anonymous classes. Otherwise, make the class separately.
+
+14.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
+
+14.3 We will use post-increment and post-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
+
+14.4 Whenever possible, ensure type safety.
+
+14.5 If you use `Scanner` or another construct related to I/O, close it where applicable (e.g. `Scanner.close()`).
+
+14.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same.)
+
+14.7 In the constructor of a class, do not pass `this` to any methods.
 
 ## Adding Profiles
 
