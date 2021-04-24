@@ -79,7 +79,7 @@ public void draw(final Graphics g) {
 }
 ```
 
-## 3. Brackets
+## 3. Brackets and parentheses
 For the most part, the provided code style profile takes care of the majority of bracket-related concerns when applied.
 
 3.1 For simple one-line statements, however, the brackets should still be included, and the brackets should be on lines independent from the code. This mainly applies to conditionals (`if`, `else if`, `else`) and loops (`while`, `for`).
@@ -97,6 +97,49 @@ if(x) statement;
 if(x) { statement; }
 if(x) {statement;}
 ```
+
+3.2 For multi-line statements with parentheses, align the parentheses to the corresponding indentation level for clarity
+
+```java
+//Bad
+Assertions.fail(
+    "Unable to create test_opl_more_seats_than_candidates_audit_actual.txt or test_opl_more_seats_than_candidates_report_actual.txt");
+
+//Good
+Assertions.fail(
+    "Unable to create test_opl_more_seats_than_candidates_audit_actual.txt or test_opl_more_seats_than_candidates_report_actual.txt"
+);
+
+//Bad
+final InstantRunoffSystem instantRunoffSystem = (InstantRunoffSystem) Assertions.assertDoesNotThrow(() ->
+    VotingStreamParser.parse(new InputStream[] {inputStream1, inputStream2, inputStream3}, new String[] {inputPath1, inputPath2,
+        inputPath3}, NULL_OUTPUT, NULL_OUTPUT, HEADER_SYSTEM_MAP));
+
+//Good
+final InstantRunoffSystem instantRunoffSystem = (InstantRunoffSystem) Assertions.assertDoesNotThrow(() ->
+    VotingStreamParser.parse(
+        new InputStream[] {inputStream1, inputStream2, inputStream3},
+        new String[] {inputPath1, inputPath2, inputPath3},
+        NULL_OUTPUT,
+        NULL_OUTPUT,
+        HEADER_SYSTEM_MAP
+    )
+);
+
+//Bad
+Assertions.assertDoesNotThrow(() -> CompareInputStreams.compareFiles(
+    new FileInputStream(expectedAudit),
+    new FileInputStream(auditOutputPath))
+);
+
+//Good
+Assertions.assertDoesNotThrow(() -> CompareInputStreams.compareFiles(
+    new FileInputStream(expectedAudit),
+    new FileInputStream(auditOutputPath)
+));
+```
+
+3.3 Do not break statements into multiple lines like in the 3.2 examples unless exceeding the specified maximum line length
 
 ## 4. Visual Simplicity
 4.1 Just as a general note, code should be made in such a way that it is readable. Although, ridiculous lengths do not need to be taken to make code readable.
@@ -394,6 +437,7 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 12.8 If your test class (e.g. `ClassNameTest`) requires the testing of files or directories, then a directory should be created under `test-resources` with the lowercase form of the class name (e.g. `ClassNameTest` → `test-resources/classNameTest`. This is where your class' test files can be stored.
 
 ## 13. Miscellaneous Bad Practice
+
 13.1 If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
 
 13.2 If you override the `equals()` method in your class, always check if an argument is `null` unless you somehow prevent it in the constructor. Additionally, if `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating these, though some of the above rules will need to be applied to maintain formatting integrity.)
@@ -401,6 +445,7 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 13.3 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
 
 ## 14. Other
+
 14.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. The exception is anonymous classes. Otherwise, make the class separately.
 
 14.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
