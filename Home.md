@@ -18,7 +18,7 @@ Here are the conventions used and examples of them:
 
 1.4 All branch names should use kebab-case like in d.
 
-(1.1 – 1.3 is checked by the CheckStyle profile below when run.)
+(1.1 – 1.3 is checked by the CheckStyle profile below.)
 
 1.5 In code, acronyms should be treated as words. For example:
 
@@ -105,6 +105,10 @@ if(x) {statement;}
 Assertions.fail(
     "Unable to create test_opl_more_seats_than_candidates_audit_actual.txt or test_opl_more_seats_than_candidates_report_actual.txt");
 
+//Bad
+Assertions.fail(
+                "Unable to create test_opl_more_seats_than_candidates_audit_actual.txt or test_opl_more_seats_than_candidates_report_actual.txt");
+
 //Good
 Assertions.fail(
     "Unable to create test_opl_more_seats_than_candidates_audit_actual.txt or test_opl_more_seats_than_candidates_report_actual.txt"
@@ -187,7 +191,7 @@ public static type example() {
 
 5.1 If the number of conditionals exceeds three and the line containing the conditionals looks quite long, you may consider using line continuation to have the conditionals take up multiple lines.
 
-5.2 One-line conditional lines for cases where you should use line continuation is unacceptable.
+5.2 Using one line for a conditional statement for cases where you should use multiple (line continuation) is unacceptable.
 
 5.3 Putting conditions on multiple lines where one line should suffice is unacceptable.
 
@@ -206,13 +210,13 @@ if(conditional1
 ```
 
 ## 6. Commenting
-6.1 You must comment all of your code using // when you are making a one-line comment and /* */ when making a multiline comment.
+6.1 You must comment all of your code using `//` when you are making a one-line comment and `/*` `*/` when making a multiline comment.
 
-6.2 Generally, single-line comments should be **on their own line** rather than to the right of a statement.
+6.2 Single-line comments should be **on their own line** rather than to the right of a statement.
 
-6.3 Additionally, single-line comments should not have a space after the double slash.
+6.3 Single-line comments should not have a space after the double slash.
 
-6.4 Multiline comments should generally be written like the following:
+6.4 Multiline comments should be written like the following:
 
 ```java
 //Good
@@ -228,15 +232,13 @@ if(conditional1
  */
 ```
 
-6.5 Do not add comments if the code explains what is going on well enough (prevents comment spam).
+6.5 Do not add comments if the code is easily understandable from a glance (prevents comment spam).
 
 6.6 Do add comments where the code may not be decipherable at first glance to a developer who has not seen the codebase before.
 
-6.7 Use JavaDoc comments /** */ to documenting all class fields, all methods, all classes, and all constructors.
+6.7 Use JavaDoc comments `/**` `*/` to documenting all class fields, all methods, all classes, and all constructors.
 
-* 6.7a This is not required (and likely should not be used) for unit tests.
-
-6.8 Be sure to always use `@param`, `@return`, and `@throws` if applicable. (Often, `@param` and `@return` is automatically populated when you start a JavaDoc comment. `@throws` may not be, however.)
+6.8 Be sure to always use `@param`, `@return`, and `@throws` for JavaDoc comments if applicable. (Often, `@param` and `@return` is automatically populated when you start a JavaDoc comment. `@throws` may not be, however.)
 
 * `@param` is used to explain what a parameter represents
 * `@return` explains what a method returns
@@ -244,19 +246,19 @@ if(conditional1
 
 6.9 The parameters should be listed in the order the parameters are taken into the method (done automatically by IntelliJ).
 
-6.10 The order of tags should be `@param`, then `@return`, and finally `@throws` if applicable.
+6.10 The order of tags (when they are applicable) should be `@param`, then `@return`, and finally `@throws`.
 
 6.11 Also, the spacing after the `@param` tags should align their corresponding descriptions (done by the code style profile when applied).
 
 ```java
 //Good (Note how the description of the method is generic)
 /**
- * Returns the full name of a person if the first and last names are nonnull
+ * Returns the full name of a person
  *
  * @param firstName     The first name of a person
  * @param middleInitial The middle initial of a person
  * @param lastName      The last name of a person
- * @return A string in the format: firstName middleInitial. lastName (e.g. Bob K. Jones) or firstName lastName if no middle name
+ * @return A string in the format: "[firstName] [middleInitial]. [lastName]" (e.g. "Bob K. Jones") or "[firstName] [lastName]" if no middle name
  * @throws NullPointerException Thrown if firstName or lastName is null
  */
 public static String name(final String firstName, final Character middleInitial, final String lastName) {
@@ -272,7 +274,7 @@ public static String name(final String firstName, final Character middleInitial,
 
 //Bad
 /**
- * Returns the full name of a person if the first and last names are nonnull
+ * Returns the full name of a person
  */
 public static String name(final String firstName, final Character middleInitial, final String lastName) {
     Objects.requireNonNull(firstName); //Comment
@@ -306,7 +308,7 @@ Object myObj = new Object(new Object2(myObj3));
 ## 8. Imports
 8.1 The import order isn't important. Let your IDE handle it when formatting.
 
-8.2 Avoid using `static` imports of methods. It causes confusion when trying to read code and trying to identify a method call.
+8.2 Avoid using `static` imports of methods.
 
 8.3 Do NOT use wildcard imports. (e.g. Do not do import `java.util.*`)
 
@@ -325,7 +327,7 @@ Object myObj = new Object(new Object2(myObj3));
 
 10.3 Local variables that never have their value changed should be declared `final`, including in for-each loops.
 
-(The above is checked by the CheckStyle profile below when run.)
+(The above is checked by the CheckStyle profile below when run, though it tries to always make parameters final. If a parameter is modified in the method, then you may ignore the CheckStyle error that comes up.)
 
 ##11. Lambda Expressions
 
@@ -424,7 +426,29 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 
 12.2 If the testing class is for a specific class `ClassName`, then the testing class should be named `ClassNameTest`.
 
-12.3 If testing some method `methodName` in a testing class, then the testing method should be named `testMethodName`
+12.3 If testing some method `methodName` in a testing class, then the testing method should start with `testMethodName`
+
+For example, let us say we had the following method for which we wish to create a test:
+
+```java
+public static <E> void swap(final E[] arr, final int idx1, final int idx2) {
+    final E tmp = arr[idx1];
+    arr[idx1] = arr[idx2];
+    arr[idx2] = tmp;
+}
+```
+
+Let us say that we wish to confirm that swapping an element with itself results in the same list. Here might be what the test method looks like:
+
+```java
+@Test
+void testSwapSameIndex() {
+    final Integer[] arr = new Integer[] {1, 2, 3, 4, 5};
+    swap(arr, 3, 3);
+    Assertions.assertEquals(new Integer[] {1, 2, 3, 4, 5}, arr);
+}
+
+```
 
 12.4 The testing class should be package-private and final (e.g. `final class ClassNameTest`)
 
@@ -432,17 +456,47 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 
 12.6 Test should not involve random elements. Rather, they should be specifically chosen to account for general and edge cases with a decent breadth across possible situations.
 
-12.7 Test classes should be put in the `test/org/team19` directory (represented as `test` → `org.team19` in IntelliJ).
+## 13. Magic numbers (or constants)
 
-12.8 If your test class (e.g. `ClassNameTest`) requires the testing of files or directories, then a directory should be created under `test-resources` with the lowercase form of the class name (e.g. `ClassNameTest` → `test-resources/classNameTest`. This is where your class' test files can be stored.
+13.1 If a miscellaneous constant or computed value exists and its purpose would be clearer if stored in an appropriately-named variable, store it in the appropriately-named variable.
 
-## 13. Miscellaneous Bad Practice
+```java
+//Bad
+public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, final int leftIdx, final int rightIdx) {
+    for(int i = (rightIdx - leftIdx) / 2 + leftIdx - 1; i >= leftIdx; --i) {
+        heapifyDown(arr, comparator, leftIdx, rightIdx, i);
+    }
+    
+    for(int i = rightIdx - 1; i > leftIdx; --i) {
+        swap(arr, leftIdx, i);
+        heapifyDown(arr, comparator, leftIdx, i, leftIdx);
+    }
+}
+
+//Good
+public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, final int leftIdx, final int rightIdx) {
+    final int midIndex = (rightIdx - leftIdx) / 2 + leftIdx;
+    
+    for(int i = midIndex - 1; i >= leftIdx; --i) {
+        heapifyDown(arr, comparator, leftIdx, rightIdx, i);
+    }
+    
+    for(int i = rightIdx - 1; i > leftIdx; --i) {
+        swap(arr, leftIdx, i);
+        heapifyDown(arr, comparator, leftIdx, i, leftIdx);
+    }
+}
+```
+
+## 13. Miscellaneous
 
 13.1 If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
 
-13.2 If you override the `equals()` method in your class, always check if an argument is `null` unless you somehow prevent it in the constructor. Additionally, if `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating these, though some of the above rules will need to be applied to maintain formatting integrity.)
+13.2 If you override the `equals()` method in your class, always check if an argument is `null`, unless you somehow prevent it from being such in the constructor.
 
-13.3 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
+13.3 If `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating `equals()` and `hashcode()`, though some of the above rules will need to be applied to maintain formatting integrity.)
+
+13.4 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
 
 ## 14. Other
 
@@ -456,7 +510,7 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 
 14.5 If you use `Scanner` or another construct related to I/O, close it where applicable (e.g. `Scanner.close()`).
 
-14.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same.)
+14.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same as the fields.)
 
 14.7 In the constructor of a class, do not pass `this` to any methods.
 
