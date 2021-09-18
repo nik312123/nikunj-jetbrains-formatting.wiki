@@ -504,7 +504,7 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
 
 14.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
 
-14.3 We will use post-increment and post-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
+14.3 We will use pre-increment and pre-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
 
 14.4 Whenever possible, ensure type safety.
 
