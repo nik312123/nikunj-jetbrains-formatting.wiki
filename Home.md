@@ -441,6 +441,7 @@ public static <E> void swap(final E[] arr, final int idx1, final int idx2) {
 Let us say that we wish to confirm that swapping an element with itself results in the same list. Here might be what the test method looks like:
 
 ```java
+//Tests that the swap function works correctly when using the same index twice
 @Test
 void testSwapSameIndex() {
     final Integer[] arr = new Integer[] {1, 2, 3, 4, 5};
@@ -455,6 +456,10 @@ void testSwapSameIndex() {
 12.5 The testing class should have a private constructor with no arguments and no constructor body to prevent instantiation (e.g. `private ClassName() {}`)
 
 12.6 Test should not involve random elements. Rather, they should be specifically chosen to account for general and edge cases with a decent breadth across possible situations.
+
+12.7 Each test method should have a comment explaining what the test method is testing (see above for an example).
+
+12.8 Each item being tested should be in an independent method. For example, you should not put all of the tests for a method in a single test method.
 
 ## 13. Magic numbers (or constants)
 
