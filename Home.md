@@ -308,9 +308,9 @@ Object myObj = new Object(new Object2(myObj3));
 ## 8. Imports
 8.1 The import order isn't important. Let your IDE handle it when formatting.
 
-8.2 Avoid using `static` imports of methods.
+8.2 Do not use the `static` imports of methods.
 
-8.3 Do NOT use wildcard imports. (e.g. Do not do import `java.util.*`)
+8.3 Do NOT use wildcard imports. (e.g. Do not do import `java.util.*`.)
 
 ## 9. Sleeping
 9.1 Use `TimeUnit` sleep methods over `Thread.sleep()` due to readability.
@@ -499,13 +499,13 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
 
 13.2 If you override the `equals()` method in your class, always check if an argument is `null`, unless you somehow prevent it from being such in the constructor.
 
-13.3 If `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating `equals()` and `hashcode()`, though some of the above rules will need to be applied to maintain formatting integrity.)
+13.3 If `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating `equals()` and `hashcode()`, though some of the above formatting rules will need to be applied to the generated methods to maintain formatting integrity.)
 
 13.4 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
 
 ## 14. Other
 
-14.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. The exception is anonymous classes. Otherwise, make the class separately.
+14.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. A potential exception may be anonymous classes. Otherwise, make the class separately.
 
 14.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
 
@@ -518,6 +518,30 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
 14.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same as the fields.)
 
 14.7 In the constructor of a class, do not pass `this` to any methods.
+
+14.8 In constructors and setters, use the field's name as the input, and use `this.[fieldName]` when setting the field.
+
+```java
+//Bad
+void setAge(int a) {
+    age = a;
+}
+
+//Bad
+public Person(int a) {
+    age = a;
+}
+
+//Good
+void setAge(int age) {
+    this.age = age;
+}
+
+//Good
+public Person(int age) {
+    this.age = age;
+}
+```
 
 ## Adding Profiles
 
