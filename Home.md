@@ -329,7 +329,7 @@ Object myObj = new Object(new Object2(myObj3));
 
 (The above is checked by the CheckStyle profile below when run, though it tries to always make parameters final. If a parameter is modified in the method, then you may ignore the CheckStyle error that comes up.)
 
-##11. Lambda Expressions
+## 11. Lambda Expressions
 
 11.1 Do not recreate lambda expressions for functions that already exist (e.g. `Integer::compareTo`). IntelliJ will often tell you if this is the case.
 
