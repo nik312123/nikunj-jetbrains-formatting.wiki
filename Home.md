@@ -187,7 +187,7 @@ public static type example() {
 }
 ```
 
-### 5. Conditional Line Continuation
+## 5. Conditional Line Continuation
 
 5.1 If the number of conditionals exceeds three and the line containing the conditionals looks quite long, you may consider using line continuation to have the conditionals take up multiple lines.
 
