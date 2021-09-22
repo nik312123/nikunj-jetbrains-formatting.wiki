@@ -509,11 +509,11 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
 
 ## 14. Other
 
-14.1 Do not put classes inside classes unless they are short, readable, and are only used when the parent class is used. A potential exception may be anonymous classes. Otherwise, make the class separately.
+14.1 Do not nest classes unless they are short, readable, and are only used when the parent class is used. A potential exception may be anonymous classes.
 
-14.2 If a method overrides a super method, annotate it with `@Override` (like `toString`).
+14.2 If a method overrides a super method, annotate it with `@Override` (e.g. `toString`).
 
-14.3 We will use pre-increment and pre-decrement. (e.g. `i--` and `i++` instead of `++i` and `--i`).
+14.3 We will use pre-increment and pre-decrement. (i.e. `++i` and `--i` instead of `i--` and `i++`).
 
 14.4 Whenever possible, ensure type safety.
 
