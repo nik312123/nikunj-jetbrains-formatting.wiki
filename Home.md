@@ -422,7 +422,7 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 
 ## 12. Testing with JUnit
 
-12.1 Testing class should end with `Test`.
+12.1 Testing classes should end with `Test`.
 
 12.2 If the testing class is for a specific class `ClassName`, then the testing class should be named `ClassNameTest`.
 
