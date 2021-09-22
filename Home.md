@@ -420,7 +420,7 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 }
 ```
 
-##12. Testing with JUnit
+## 12. Testing with JUnit
 
 12.1 Testing class should end with `Test`.
 
