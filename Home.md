@@ -497,11 +497,15 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
 
 13.1 If measuring time in any way, use `System.nanoTime()` over `System.currentTimeMillis()` because `System.currentTimeMillis()` is dependent on the system clock, which can be modified by the user, and is often less precise.
 
-13.2 If you override the `equals()` method in your class, always check if an argument is `null`, unless you somehow prevent it from being such in the constructor.
+13.2 If you override the `equals()` method in your class, always check for whether an argument is `null`.
 
-13.3 If `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating `equals()` and `hashcode()`, though some of the above formatting rules will need to be applied to the generated methods to maintain formatting integrity.)
+13.4 If you override the `equals()` method in your class, always check for whether an argument is an instance of the current class (or a superclass).
 
-13.4 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
+13.5 If you override the `equals()` method in your class, always check that the fields being used in the equality check are nonnull. The exceptions are primitive fields and fields that are never null due to how the constructor for the class is made.
+
+13.6 If `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating `equals()` and `hashcode()`, though some of the above formatting rules will need to be applied to the generated methods to maintain formatting integrity.)
+
+13.7 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
 
 ## 14. Other
 
