@@ -422,9 +422,9 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 
 ## 12. Testing with JUnit
 
-12.1 Testing classes should end with `Test`.
+12.1 Each testing class should end with `Test`.
 
-12.2 If the testing class is for a specific class `ClassName`, then the testing class should be named `ClassNameTest`.
+12.2 If a testing class is for a specific class `ClassName`, then the testing class should be named `ClassNameTest`.
 
 12.3 If testing some method `methodName` in a testing class, then the testing method should start with `testMethodName`
 
@@ -451,11 +451,11 @@ void testSwapSameIndex() {
 
 ```
 
-12.4 The testing class should be package-private and final (e.g. `final class ClassNameTest`)
+12.4 A testing class should be package-private and final (e.g. `final class ClassNameTest`)
 
-12.5 The testing class should have a private constructor with no arguments and no constructor body to prevent instantiation (e.g. `private ClassName() {}`)
+12.5 A testing class should have a private constructor with no arguments and no constructor body to prevent instantiation (e.g. `private ClassName() {}`)
 
-12.6 Test should not involve random elements. Rather, they should be specifically chosen to account for general and edge cases with a decent breadth across possible situations.
+12.6 Tests should not involve random elements. Rather, tests should be specifically chosen to account for general and edge cases with a decent breadth across possible situations.
 
 12.7 Each test method should have a comment explaining what the test method is testing (see above for an example).
 
