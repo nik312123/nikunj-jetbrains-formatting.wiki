@@ -426,7 +426,7 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 
 12.2 If a testing class is for a specific class `ClassName`, then the testing class should be named `ClassNameTest`.
 
-12.3 If testing some method `methodName` in a testing class, then the testing method should start with `testMethodName`
+12.3 If testing some method `methodName` in a testing class, then the testing method should start with `testMethodName` and be followed with text representing the method's purpose.
 
 For example, let us say we had the following method for which we wish to create a test:
 
