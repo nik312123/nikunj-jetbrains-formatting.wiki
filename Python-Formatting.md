@@ -217,19 +217,23 @@ def example() -> int:
     else:
         return y
 
+
 # More acceptable (and preferred over the previous example)
 def example() -> int:
     if conditional:
         return x
     return y
 
+
 # Acceptable
 def example() -> bool:
     return conditional1 and (conditional2 or conditional3)
 
+
 # Only acceptable if x and y are both simple, easy-to-read statements (and probably preferred if so)
 def example() -> int:
     return x if conditional else y
+
 
 # Unacceptable (nested ternary syntax is bad, only a maximum of one should be used)
 def example() -> int:
@@ -265,6 +269,7 @@ Examples:
 ```python
 from typing import Callable, Optional, Tuple, List, Dict, Any
 
+
 def prompt_until_predicate_met(prompt: str, error: Callable[[str], Optional[str]]) -> str:
     """
     Prompts the user for input until the error function returns None and returns the user's input.
@@ -280,6 +285,7 @@ def prompt_until_predicate_met(prompt: str, error: Callable[[str], Optional[str]
             return user_input
         else:
             print(f"Error: {error_message}")
+
 
 def binary_search_guess_number(start: int, end: int) -> Optional[Tuple[int, int]]:
     """
@@ -310,6 +316,7 @@ def binary_search_guess_number(start: int, end: int) -> Optional[Tuple[int, int]
         else:
             return mid, num_guesses
     return None
+
 
 def convert_cities_to_dict(cities: List[list]) -> List[Dict[str, Any]]:
     """
@@ -387,11 +394,8 @@ def format_name(first_name: str, middle_initial: Optional[str], last_name: str) 
         return f"{first_name} {middle_initial}. {last_name}"
     return f"{first_name} {last_name}"
 
+
 # Bad (too many comments, comments to the right instead of the top, incomplete docstring)
-from typing import Optional
-
-
-# Good (Note how the description of the method is more generic than the return)
 def format_name(first_name: str, middle_initial: Optional[str], last_name: str) -> str:
     """
     Formats a name into a single string.
@@ -424,96 +428,94 @@ from geojson import Feature
 
 8.3 Do NOT use wildcard imports. (e.g. Do not do `from module import *`.)
 
-## 9. Lambda Expressions
+## 9. Lambda Expressions and Functions
 
-9 Do not recreate lambda expressions for functions that already exist (e.g. `add` from `operators`).
-
-```python
-//Bad
-def 
-public static int sumIntList(final List<Integer> lst) {
-    return lst.stream().reduce(0, (n1, n2) -> n1 + n2);
-}
-
-//Good
-public static int sumIntList(final List<Integer> lst) {
-    return lst.stream().reduce(0, Integer::sum);
-}
-```
-
-11.2 Do not add type information to lambdas unless required.
+9.1 Use the shortest and most efficient Python functions to do the job where applicable.
 
 ```python
-//Bad
-public static int productIntList(final List<Integer> lst) {
-    return lst.stream().reduce(0, (Integer n1, Integer n2) -> n1 * n2);
-}
+from typing import List
 
-//Good
-public static int productIntList(final List<Integer> lst) {
-    return lst.stream().reduce(0, (n1, n2) -> n1 * n2);
-}
-```
 
-11.3 Single-parameter lambdas should not have parentheses unless type information is required
+# Bad
+def print_all_nonzero(lst: List[int]) -> None:
+    for el in lst:
+        if el != 0:
+            print(el)
 
-```python
-//Bad
-public static List<Character> intStreamToCharStream(final List<Integer> lst) {
-    return lst.stream().map((v) -> (char) v.intValue()).collect(Collectors.toList());
-}
 
-//Good
-public static List<Character> intStreamToCharStream(final List<Integer> lst) {
-    return lst.stream().map(v -> (char) v.intValue()).collect(Collectors.toList());
-}
-```
+# Bad b/c we are iterating twice: once to create a filtered list
+# and once to print the elements
+def print_all_nonzero(lst: List[int]) -> None:
+    nonzero_lst = [el for el in lst if el != 0]
+    for el in nonzero_lst:
+        print(el)
 
-11.4 If the return for a lambda can be made in one simple statement, then do not use brackets. Conversely, if a lambda expression can be made in one very complex or long statement, then breaking it down with brackets or into separate operations is preferred.
 
-```python
-//Bad
-public static int productIntList(final List<Integer> lst) {
-    return lst.stream().reduce(0, (n1, n2) -> {
-        final int result = n1 * n2;
-        return result;
-    });
-}
+# Good
+def print_all_nonzero(lst: List[int]) -> None:
+    for el in filter(lambda v: v != 0, lst):
+        print(el)
 
-//Bad
-public static int productIntList(final List<Integer> lst) {
-    return lst.stream().reduce(0, (n1, n2) -> {
-        return n1 * n2;
-    });
-}
 
-//Good
-public static int productIntList(final List<Integer> lst) {
-    return lst.stream().reduce(0, (n1, n2) -> n1 * n2);
-}
+# Bad
+def double_lst(lst: List[int]) -> List[int]:
+    new_lst = []
+    for el in lst:
+        new_lst.append(2 * el)
+    return new_lst
 
-//Bad
-public static List<Double> weirdFunction(final List<Integer> lst) {
-    return lst.stream().map(v -> Math.sqrt(Math.pow(v - 10, 3))).collect(Collectors.toList());
-}
 
-//Better but not good
-public static List<Double> weirdFunction(final List<Integer> lst) {
-    return lst.stream().map(v -> {
-        final int minusTen = v - 10;
-        final double cubed = Math.pow(v, 3);
-        return Math.sqrt(cubed);
-    }).collect(Collectors.toList());
-}
+# Good
+def double_lst(lst: List[int]) -> List[int]:
+    return [2 * el for el in lst]
 
-//Good
-public static List<Double> weirdFunction(final List<Integer> lst) {
-    return lst.stream()
-        .map(v -> v - 10)
-        .map(v -> Math.pow(v, 3))
-        .map(Math::sqrt)
-        .collect(Collectors.toList());
-}
+
+# Good
+def double_lst(lst: List[int]) -> List[int]:
+    return list(map(lambda el: 2 * el, lst))
+
+
+# Bad
+def average_lst(lst: List[int]) -> float:
+    lst_sum = 0
+    lst_count = 0
+    for el in lst:
+        lst_sum += el
+        lst_count += 1
+    return lst_sum / lst_count
+
+
+# Bad
+def average_lst(lst: List[int]) -> float:
+    lst_sum = 0
+    for el in lst:
+        lst_sum += el
+    return lst_sum / len(lst)
+
+
+# Good
+def average_lst(lst: List[int]) -> float:
+    return sum(lst) / len(lst)
+
+
+# Bad (where lst is some arbitrary list)
+for i in range(len(lst)):
+    print(i, lst[i])
+
+
+# Good (where lst is some arbitrary list)
+for i, el in enumerate(lst):
+    print(i, el)
+
+
+# Bad
+def print_greeting(name: str) -> None:
+    print("Why, hello there,", name, ".", name, "is a fantastic name!")
+
+
+# Good
+def print_greeting(name: str) -> None:
+    print(f"Why, hello there, {name}. {name} is a fantastic name!")
 ```
 
 ## 13. Magic numbers (or constants)
@@ -521,57 +523,41 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
 13.1 If a miscellaneous constant or computed value exists and its purpose would be clearer if stored in an appropriately-named variable, store it in the appropriately-named variable.
 
 ```python
-//Bad
-public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, final int leftIdx, final int rightIdx) {
-    for(int i = (rightIdx - leftIdx) / 2 + leftIdx - 1; i >= leftIdx; --i) {
-        heapifyDown(arr, comparator, leftIdx, rightIdx, i);
-    }
-    
-    for(int i = rightIdx - 1; i > leftIdx; --i) {
-        swap(arr, leftIdx, i);
-        heapifyDown(arr, comparator, leftIdx, i, leftIdx);
-    }
-}
+# Bad
+def miles_per_hour_to_centimeters_per_minute(mph: float) -> float:
+    return mph * (2681 + 2 / 3)
 
-//Good
-public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, final int leftIdx, final int rightIdx) {
-    final int midIndex = (rightIdx - leftIdx) / 2 + leftIdx;
-    
-    for(int i = midIndex - 1; i >= leftIdx; --i) {
-        heapifyDown(arr, comparator, leftIdx, rightIdx, i);
-    }
-    
-    for(int i = rightIdx - 1; i > leftIdx; --i) {
-        swap(arr, leftIdx, i);
-        heapifyDown(arr, comparator, leftIdx, i, leftIdx);
-    }
-}
+
+# Bad
+def miles_per_hour_to_centimeters_per_minute(mph: float) -> float:
+    return mph * 1609 * 100 / 60
+
+
+# Good
+def miles_per_hour_to_centimeters_per_minute(mph: float) -> float:
+    meters_in_mile = 1609
+    centimeters_in_meter = 100
+    minutes_in_hour = 60
+    return mph * meters_in_mile * centimeters_in_meter / minutes_in_hour
 ```
 
 ## 14. Other
 
-14.8 In constructors and setters, use the field's name as the input, and use `this.[fieldName]` when setting the field.
+14.8 In constructors and setters, use the field's name as the input, and use `self.[field_name]` when setting the field.
 
 ```python
-//Bad
-void setAge(int a) {
-    age = a;
-}
+# Bad
+def __init__(self, fname: str, minit: str, lname: str) -> "Person"
+    self.first_name = fname
+    self.middle_initial = minit
+    self.last_name = lname
 
-//Bad
-public Person(int a) {
-    age = a;
-}
 
-//Good
-void setAge(int age) {
-    this.age = age;
-}
-
-//Good
-public Person(int age) {
-    this.age = age;
-}
+# Good
+def __init__(self, first_name: str, middle_initial: str, last_name: str) -> "Person"
+    self.first_name = first_name
+    self.middle_initial = middle_initial
+    self.last_name = last_name
 ```
 
 ## Adding Profiles
