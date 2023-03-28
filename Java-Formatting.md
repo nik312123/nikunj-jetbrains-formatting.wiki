@@ -5,18 +5,19 @@ Standardized formatting is important in keeping code organized and consistent. T
 
 ## 1. Naming Conventions
 Here are the conventions used and examples of them:
-a. UpperCamelCase/PascalCase: `HelloWorld`
-b. camelCase: `helloWorld`
-c. UPPER_SNAKE_CASE: `HELLO_WORLD`
-d. kebab-case: `hello-world`
 
-1.1 Classes (and therefore constructors) should use UpperCamelCase/PascalCase like in a.
+1. UpperCamelCase/PascalCase: `HelloWorld`
+2. camelCase: `helloWorld`
+3. UPPER_SNAKE_CASE: `HELLO_WORLD`
+4. kebab-case: `hello-world`
 
-1.2 All class fields, method variables, and methods themselves should use camelCase like in b.
+1.1 Classes (and therefore constructors) should use UpperCamelCase/PascalCase like in (1).
 
-1.3 `static final` variables should use UPPER_SNAKE_CASE like in c (overrides 1.2).
+1.2 All class fields, method variables, and methods themselves should use camelCase like in (2).
 
-1.4 All branch names should use kebab-case like in d.
+1.3 `static final` variables should use UPPER_SNAKE_CASE like in (3) (overrides 1.2).
+
+1.4 All branch names should use kebab-case like in (4).
 
 (1.1 – 1.3 is checked by the CheckStyle profile below.)
 
