@@ -5,15 +5,16 @@ Standardized formatting is important in keeping code organized and consistent. T
 
 ## 1. Naming Conventions
 Here are the conventions used and examples of them:
-a. UpperCamelCase/PascalCase: `HelloWorld`
-b. snake_case: `hello_world`
-c. kebab-case: `hello-world`
 
-1.1 Classes (and therefore constructors) should use UpperCamelCase/PascalCase like in a.
+1. UpperCamelCase/PascalCase: `HelloWorld`
+2. snake_case: `hello_world`
+3. kebab-case: `hello-world`
 
-1.2 All variables and methods should use snake_case like in b.
+1.1 Classes (and therefore constructors) should use UpperCamelCase/PascalCase like in (1).
 
-1.3 All branch names should use kebab-case like in c.
+1.2 All variables and methods should use snake_case like in (2).
+
+1.3 All branch names should use kebab-case like in (3).
 
 1.3a Depending on the project and its complexity, you may add your username or the type of content available in the branch (e.g. nik312123/hello-world, nik312123/feature/hello-world, or nik312123/bug/hello-world)
 
