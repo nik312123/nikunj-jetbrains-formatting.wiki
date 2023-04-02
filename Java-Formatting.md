@@ -37,7 +37,7 @@ String url
 getElementById
 ```
 
-1.6 Also, please be sure to name your variables appropriately (e.g. If you're using two numbers in a method, naming them `num1` and `num2` or `n1` and `n2` is vague in the majority of cases and is not friendly to look at).
+1.6 Please be sure to name your variables appropriately (e.g. If you're using two numbers in a method, naming them `num1` and `num2` or `n1` and `n2` is vague in the majority of cases and is not friendly to look at).
 
 1.7 Prefer unabbreviated variable names when possible (e.g. prefer `cookieString` to `cookieStr`, `context` to `ctx`, etc.)
 
