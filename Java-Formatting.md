@@ -39,6 +39,18 @@ getElementById
 
 1.6 Also, please be sure to name your variables appropriately (e.g. If you're using two numbers in a method, naming them `num1` and `num2` or `n1` and `n2` is vague in the majority of cases and is not friendly to look at).
 
+1.7 Prefer unabbreviated variable names when possible (e.g. prefer `cookieString` to `cookieStr`, `context` to `ctx`, etc.)
+
+1.8 Do not put types in your variable names. For example, if you have a list of users, don't put `usersList`; put `users`. Also, don't use Hungarian notation (e.g. `iSpeed`, `bValid`, etc.). 
+
+1.9 When possible, put units in your variable names. For example, `delaySeconds` is better than just `delay`.
+
+1.9a Alternatively, if possible, using types that remove ambiguity are even better. For example, `Duration delay` instead of `int delaySeconds`.
+
+1.10 Classes should not be named with `Base`, `Abstract`, or similar keywords. If you ever find yourself unable to come up with a good name for the superclass, it probably means that you should rename the subclass instead.
+
+1.11 Do not bundle a giant collection of widely-used functions in a project into a general utility class or module. See if such functions can be moved into an already existing class with some modifications, made into some collection class, or specific utility classes with descriptive names (e.g. `Pager`, `Cookie`, etc.
+
 ## 2. Spacing
 The provided code style profile takes care of the majority of spacing-related concerns when applied.
 
