@@ -369,21 +369,23 @@ that has to span multiple lines
 
 7.6 Do add comments where the code may not be decipherable at first glance to a developer who has not seen the codebase before.
 
-7.7 Use docstrings `"""` `"""` to document all classes and functions
+7.7 Prefer capitalizing the starting letter of phrases in comments where applicable (e.g. `# Regex to match an integer` instead of `# regex to match an integer`)
 
-7.8 Be sure to always use `:param`, `:return`, and `:raises` for docstring comments if applicable. (Often, `:param` and `:return` is automatically populated when you start a docstring. `:raises` may not be, however.)
+7.8 Use docstrings `"""` `"""` to document all classes and functions
+
+7.9 Be sure to always use `:param`, `:return`, and `:raises` for docstring comments if applicable. (Often, `:param` and `:return` is automatically populated when you start a docstring. `:raises` may not be, however.)
 
 * `:param` is used to explain what a parameter represents
 * `:return` explains what a method returns
 * `:raises` explains what exceptions a method can throw and why they are thrown
 
-7.9 The description should always end with a period even if it is not a full sentence.
+7.10 The description should always end with a period even if it is not a full sentence.
 
-7.10 The parameters should be listed in the order the parameters are taken into the method (done automatically by PyCharm).
+7.11 The parameters should be listed in the order the parameters are taken into the method (done automatically by PyCharm).
 
-7.11 The order of tags (when they are applicable) should be `:param`, then `:return`, and finally `:raises`.
+7.12 The order of tags (when they are applicable) should be `:param`, then `:return`, and finally `:raises`.
 
-7.12 Also, the spacing after the `:param` tags should align their corresponding descriptions (done by the code style profile when applied).
+7.13 Also, the spacing after the `:param` tags should align their corresponding descriptions (done by the code style profile when applied).
 
 ```python
 from typing import Optional
