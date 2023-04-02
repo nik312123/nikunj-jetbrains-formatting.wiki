@@ -249,19 +249,21 @@ if(conditional1
 
 6.6 Do add comments where the code may not be decipherable at first glance to a developer who has not seen the codebase before.
 
-6.7 Use JavaDoc comments `/**` `*/` to documenting all class fields, all methods, all classes, and all constructors.
+6.7 Prefer capitalizing the starting letter of phrases in comments where applicable (e.g. `//Regex to match an integer` instead of `//regex to match an integer`)
 
-6.8 Be sure to always use `@param`, `@return`, and `@throws` for JavaDoc comments if applicable. (Often, `@param` and `@return` is automatically populated when you start a JavaDoc comment. `@throws` may not be, however.)
+6.8 Use JavaDoc comments `/**` `*/` to documenting all class fields, all methods, all classes, and all constructors.
+
+6.9 Be sure to always use `@param`, `@return`, and `@throws` for JavaDoc comments if applicable. (Often, `@param` and `@return` is automatically populated when you start a JavaDoc comment. `@throws` may not be, however.)
 
 * `@param` is used to explain what a parameter represents
 * `@return` explains what a method returns
 * `@throws` explains what exceptions a method can throw and why they are thrown
 
-6.9 The parameters should be listed in the order the parameters are taken into the method (done automatically by IntelliJ).
+6.10 The parameters should be listed in the order the parameters are taken into the method (done automatically by IntelliJ).
 
-6.10 The order of tags (when they are applicable) should be `@param`, then `@return`, and finally `@throws`.
+6.11 The order of tags (when they are applicable) should be `@param`, then `@return`, and finally `@throws`.
 
-6.11 Also, the spacing after the `@param` tags should align their corresponding descriptions (done by the code style profile when applied).
+6.12 Also, the spacing after the `@param` tags should align their corresponding descriptions (done by the code style profile when applied).
 
 ```java
 //Good (Note how the description of the method is generic)
