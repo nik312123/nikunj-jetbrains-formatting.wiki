@@ -10,7 +10,7 @@ Here are the conventions used and examples of them:
 2. snake_case: `hello_world`
 3. kebab-case: `hello-world`
 
-1.1 Classes (and therefore constructors) should use UpperCamelCase/PascalCase like in (1).
+1.1 Classes should use UpperCamelCase/PascalCase like in (1).
 
 1.2 All variables and methods should use snake_case like in (2).
 
