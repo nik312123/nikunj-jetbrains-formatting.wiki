@@ -1,5 +1,5 @@
 # Formatting guides available:
 
-### [Java](../Java-Formatting)
+### [Java](Java-Formatting)
 
-### [Python](../Python-Formatting)
+### [Python](Python-Formatting)
