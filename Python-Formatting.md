@@ -40,7 +40,7 @@ get_element_by_id
 
 1.8 Do not put types in your variable names. For example, if you have a list of users, don't put `users_list`; put `users`. Also, don't use Hungarian notation (e.g. `i_speed`, `b_valid`, etc.). 
 
-1.9 When possible, put units in your variable names. For example, `delaySeconds` is better than just `delay`.
+1.9 When possible, put units in your variable names. For example, `delay_seconds` is better than just `delay`.
 
 1.10 Classes should not be named with `Base`, `Abstract`, or similar keywords. If you ever find yourself unable to come up with a good name for the superclass, it probably means that you should rename the subclass instead.
 
@@ -209,7 +209,7 @@ vec = {
 }
 ```
 
-3.3 Do not break statements into multiple lines like in the 3.2 examples unless exceeding the specified maximum line length or visually cluttered
+3.2 Do not break statements into multiple lines like in the 3.1 examples unless exceeding the specified maximum line length or visually cluttered
 
 ## 4. Visual Simplicity
 4.1 Just as a general note, code should be made in such a way that it is readable. Although, ridiculous lengths do not need to be taken to make code readable.
@@ -233,13 +233,7 @@ def example() -> int:
         return x
     return y
 
-
-# Acceptable
-def example() -> bool:
-    return conditional1 and (conditional2 or conditional3)
-
-
-# Only acceptable if x and y are both simple, easy-to-read statements (and probably preferred if so)
+# Only acceptable (and potentially preferred) if x and y are both simple, easy-to-read statements (and probably preferred if so)
 def example() -> int:
     return x if conditional else y
 
@@ -337,7 +331,7 @@ def convert_cities_to_dict(cities: List[list]) -> List[Dict[str, Any]]:
 ```
 
 ## 7. Commenting
-7.1 You must comment all of your code using `#` when you are making a one-line comment and `"""` when making a multiline comments. However, sometimes a few #s for a small multiline comment is fine. If the comment spans a good number of lines, though, use `"""`.
+7.1 You must comment all of your code using `#` when you are making a one-line comment and `"""` when making a multiline comments. However, sometimes a few `#` comments for a small multiline comment is fine. If the comment spans a good number of lines, though, use `"""`.
 
 7.2 Single-line comments should be **on their own line** rather than to the right of a statement.
 
@@ -385,7 +379,7 @@ that has to span multiple lines
 
 7.12 The order of tags (when they are applicable) should be `:param`, then `:return`, and finally `:raises`.
 
-7.13 Also, the spacing after the `:param` tags should align their corresponding descriptions (done by the code style profile when applied).
+7.13 Also, the spacing after the `:param` tags should align their corresponding descriptions.
 
 ```python
 from typing import Optional
@@ -558,14 +552,14 @@ def miles_per_hour_to_centimeters_per_minute(mph: float) -> float:
 
 ```python
 # Bad
-def __init__(self, fname: str, minit: str, lname: str) -> "Person"
+def __init__(self, fname: str, minit: str, lname: str):
     self.first_name = fname
     self.middle_initial = minit
     self.last_name = lname
 
 
 # Good
-def __init__(self, first_name: str, middle_initial: str, last_name: str) -> "Person"
+def __init__(self, first_name: str, middle_initial: str, last_name: str):
     self.first_name = first_name
     self.middle_initial = middle_initial
     self.last_name = last_name
