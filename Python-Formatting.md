@@ -16,7 +16,7 @@ Here are the conventions used and examples of them:
 
 1.3 All branch names should use kebab-case like in (3).
 
-1.3a Depending on the project and its complexity, you may add your username or the type of content available in the branch (e.g. nik312123/hello-world, nik312123/feature/hello-world, or nik312123/bug/hello-world)
+1.3a Depending on the project and its complexity, you may add your username or the type of content available in the branch (e.g. nik312123/hello-world, nik312123/feature/hello-world, or nik312123/bug/hello-world).
 
 1.4 In code, acronyms should be treated as words. For example:
 
@@ -36,7 +36,7 @@ get_element_by_id
 
 1.6 Please be sure to name your variables appropriately (e.g. If you're using two numbers in a method, naming them `num1` and `num2` or `n1` and `n2` is vague in the majority of cases and is not friendly to look at).
 
-1.7 Prefer unabbreviated variable names when possible (e.g. prefer `cookie_string` to `cookie_str`, `context` to `ctx`, `movie.genre` to `m.gen`, etc.)
+1.7 Prefer unabbreviated variable names when possible (e.g. prefer `cookie_string` to `cookie_str`, `context` to `ctx`, `movie.genre` to `m.gen`, etc.).
 
 1.8 Do not put types in your variable names. For example, if you have a list of users, don't put `users_list`; put `users`. Also, don't use Hungarian notation (e.g. `i_speed`, `b_valid`, etc.). 
 
@@ -44,7 +44,7 @@ get_element_by_id
 
 1.10 Classes should not be named with `Base`, `Abstract`, or similar keywords. If you ever find yourself unable to come up with a good name for the superclass, it probably means that you should rename the subclass instead.
 
-1.11 Do not bundle a giant collection of widely-used functions in a project into a general utility class or module. See if such functions can be moved into an already existing class with some modifications, made into some collection class, or specific utility classes with descriptive names (e.g. `Pager`, `Cookie`, etc.
+1.11 Do not bundle a giant collection of widely-used functions in a project into a general utility class or module. See if such functions can be moved into an already existing class with some modifications, made into some collection class, or specific utility classes with descriptive names (e.g. `Pager`, `Cookie`, etc.).
 
 ## 2. Spacing
 The provided code style profile takes care of the majority of spacing-related concerns when applied.
@@ -100,7 +100,7 @@ def main() -> None:
 ## 3. Parentheses
 For the most part, the provided code style profile takes care of the majority of bracket-related concerns when applied.
 
-3.1 For multi-line statements with parentheses, align the parentheses to the corresponding indentation level for clarity
+3.1 For multi-line statements with parentheses, align the parentheses to the corresponding indentation level for clarity.
 
 ```python
 # Bad
@@ -209,14 +209,14 @@ vec = {
 }
 ```
 
-3.2 Do not break statements into multiple lines like in the 3.1 examples unless exceeding the specified maximum line length or visually cluttered
+3.2 Do not break statements into multiple lines like in the 3.1 examples unless exceeding the specified maximum line length or visually cluttered.
 
 ## 4. Visual Simplicity
 4.1 Just as a general note, code should be made in such a way that it is readable. Although, ridiculous lengths do not need to be taken to make code readable.
 
-4.2 The ternary operator should only be used if the subexpressions are simple, short, and easy-to-read statements
+4.2 The ternary operator should only be used if the subexpressions are simple, short, and easy-to-read statements.
 
-4.3 The ternary operator should not be nested
+4.3 The ternary operator should not be nested.
 
 ```python
 # Somewhat acceptable
@@ -241,6 +241,48 @@ def example() -> int:
 # Unacceptable (nested ternary syntax is bad, only a maximum of one should be used)
 def example() -> int:
     return x if conditional1 else (y if conditional2 else z)
+```
+
+4.4 Reduce nesting where applicable. See [this video](https://www.youtube.com/watch?v=CFRhGnuXG-4) for reference.
+
+```python
+# Bad
+def add_user(self, user_string: str) -> None:
+    user_id_and_name = user_string.split(":")
+    
+    if len(user_id_and_name) == 2:
+        user_id = int(user_id_and_name[0])
+        
+        if user_id >= 0:
+            user_name = user_id_and_name[1]
+            
+            if user_id in self.users:
+                self.users[user_id].name = user_name
+            else:
+                self.users[user_id] = User(user_name)
+        else:
+            raise ValueError(f"User ID '{user_id}' must be nonnegative")
+    else:
+        raise ValueError(f"User string '{user_string}' must only contain one colon (':')")
+
+# Good
+def add_user(self, user_string: str) -> None:
+    user_id_and_name = user_string.split(":")
+    
+    if len(user_id_and_name) != 2:
+        raise ValueError(f"User string '{user_string}' must contain one colon (':')")
+    
+    user_id = int(user_id_and_name[0])
+    
+    if use_id < 0:
+        raise ValueError(f"User ID '{user_id}' must be nonnegative")
+    
+    user_name = user_id_and_name[1]
+    
+    if user_id in self.users:
+        self.users[user_id].name = user_name
+    else:
+        self.users[user_id] = User(user_name)
 ```
 
 ## 5. Conditional Line Continuation
@@ -363,15 +405,15 @@ that has to span multiple lines
 
 7.6 Do add comments where the code may not be decipherable at first glance to a developer who has not seen the codebase before.
 
-7.7 Prefer capitalizing the starting letter of phrases in comments where applicable (e.g. `# Regex to match an integer` instead of `# regex to match an integer`)
+7.7 Prefer capitalizing the starting letter of phrases in comments where applicable (e.g. `# Regex to match an integer` instead of `# regex to match an integer`).
 
-7.8 Use docstrings `"""` `"""` to document all classes and functions
+7.8 Use docstrings `"""` `"""` to document all classes and functions.
 
 7.9 Be sure to always use `:param`, `:return`, and `:raises` for docstring comments if applicable. (Often, `:param` and `:return` is automatically populated when you start a docstring. `:raises` may not be, however.)
 
-* `:param` is used to explain what a parameter represents
-* `:return` explains what a method returns
-* `:raises` explains what exceptions a method can throw and why they are thrown
+* `:param` is used to explain what a parameter represents.
+* `:return` explains what a method returns.
+* `:raises` explains what exceptions a method can throw and why they are thrown.
 
 7.10 The description should always end with a period even if it is not a full sentence.
 
@@ -431,7 +473,7 @@ from geojson import Feature
 
 8.2 Do not use `from` imports when the method name could conflict with other methods such as builtin methods.
 
-8.3 Do NOT use wildcard imports. (e.g. Do not do `from module import *`.)
+8.3 Do NOT use wildcard imports. For example, do not do `from module import *`.
 
 ## 9. Lambda Expressions and Functions
 
@@ -571,33 +613,33 @@ def __init__(self, first_name: str, middle_initial: str, last_name: str):
 
 To add the code style profile to a project, do the following:
 
-1. Download the above code style profile to any location of your choice
-2. Open PyCharm
-3. Open the project to which you wish to add the profile
+1. Download the above code style profile to any location of your choice.
+2. Open PyCharm.
+3. Open the project to which you wish to add the profile.
 4. In the menu bar, do the following:
-* On Windows and Ubuntu, go to File → Settings
-* On macOS, go to PyCharm → Preferences
-5. Go to Editor → Code Style
-6. In the "Scheme" field dropdown, change the scheme to "Project"
-7. Click the cog to the right of the "Scheme" field, click "Import Scheme"
-8. Navigate to the profile you downloaded in step 1, and select it for importing
-9. Once it has been imported, click "OK"
+    * On Windows and Ubuntu, go to File → Settings.
+    * On macOS, go to PyCharm → Preferences.
+5. Go to Editor → Code Style.
+6. In the "Scheme" field dropdown, change the scheme to "Project".
+7. Click the cog to the right of the "Scheme" field, click "Import Scheme".
+8. Navigate to the profile you downloaded in step 1, and select it for importing.
+9. Once it has been imported, click "OK".
 
-[Here is the Inspections profile that can be used in PyCharm](../blob/master/Nikunj%20Inspections.xml)
+[Here is the Inspections profile that can be used in PyCharm.](../blob/master/Nikunj%20Inspections.xml)
 
 To add the inspections profile to a project, do the following:
 
-1. Download the above inspections profile to any location of your choice
-2. Open PyCharm
-3. Open the project to which you wish to add the profile
+1. Download the above inspections profile to any location of your choice.
+2. Open PyCharm.
+3. Open the project to which you wish to add the profile.
 4. In the menu bar, do the following:
-* On Windows and Ubuntu, go to File → Settings
-* On macOS, go to PyCharm → Preferences
-5. Go to Editor → Inspections
-6. In the "Profile" field dropdown, change the profile to "Project Default"
-7. Click the cog to the right of the "Scheme" field, and click "Import Profile"
-8. Navigate to the profile you downloaded in step 1, and select it for importing
-9. Once it has been imported, click "OK"
+    * On Windows and Ubuntu, go to File → Settings.
+    * On macOS, go to PyCharm → Preferences.
+5. Go to Editor → Inspections.
+6. In the "Profile" field dropdown, change the profile to "Project Default".
+7. Click the cog to the right of the "Scheme" field, and click "Import Profile".
+8. Navigate to the profile you downloaded in step 1, and select it for importing.
+9. Once it has been imported, click "OK".
 
 Note that the above profiles are **NOT** a substitute for the formatting specified above.
 
