@@ -111,7 +111,7 @@ if(x) { statement; }
 if(x) {statement;}
 ```
 
-3.2 For multi-line statements with parentheses, align the parentheses to the corresponding indentation level for clarity
+3.2 For multi-line statements with parentheses, align the parentheses to the corresponding indentation level for clarity.
 
 ```java
 //Bad
@@ -156,17 +156,17 @@ Assertions.assertDoesNotThrow(() -> CompareInputStreams.compareFiles(
 ));
 ```
 
-3.3 Do not break statements into multiple lines like in the 3.2 examples unless exceeding the specified maximum line length
+3.3 Do not break statements into multiple lines like in the 3.2 examples unless exceeding the specified maximum line length.
 
 ## 4. Visual Simplicity
 4.1 Just as a general note, code should be made in such a way that it is readable. Although, ridiculous lengths do not need to be taken to make code readable.
 
-4.2 The ternary operator should only be used if the subexpressions are simple, short, and easy-to-read statements
+4.2 The ternary operator should only be used if the subexpressions are simple, short, and easy-to-read statements.
 
-4.3 The ternary operator should not be nested
+4.3 The ternary operator should not be nested.
 
 ```java
-//Acceptable
+//Somewhat acceptable
 public static type example() {
     if(conditional) {
         return x;
@@ -197,6 +197,60 @@ public static type example() {
 //Unacceptable (nested ?: syntax is bad, only a maximum of one should be used)
 public static type example() {
     return conditional1 ? x : (conditional2 ? y : z);
+}
+```
+
+4.4 Reduce nesting where applicable. See [this video](https://www.youtube.com/watch?v=CFRhGnuXG-4) for reference.
+
+```java
+//Bad
+public static void addUser(final String userString) {
+    final String[] userIdAndName = userString.split(":");
+    
+    if(userIdAndName.length == 2) {
+        final int userId = Integer.parseInt(userIdAndName[0]);
+        
+        if(userId >= 0) {
+            String userName = userIdAndName[1];
+            
+            if(users.contains(userId)) {
+                users.get(userId).setName(userName);
+            }
+            else {
+                users.put(userId, new User(userName));
+            }
+        }
+        else {
+            throw new IllegalArgumentException(String.format("User ID '%d' must be nonnegative", userId));
+        }
+    }
+    else {
+        throw new IllegalArgumentException(String.format("User string '%s' must only contain one colon (':')", userString));
+    }
+}
+
+//Good
+public static void addUser(final String userString) {
+    final String[] userIdAndName = userString.split(":");
+    
+    if(userIdAndName.length != 2) {
+        throw new IllegalArgumentException(String.format("User string '%s' must only contain one colon (':')", userString));
+    }
+    
+    final int userId = Integer.parseInt(userIdAndName[0]);
+    
+    if(userId < 0) {
+        throw new IllegalArgumentException(String.format("User ID '%d' must be nonnegative", userId));
+    }
+    
+    String userName = userIdAndName[1];
+    
+    if(users.contains(userId)) {
+        users.get(userId).setName(userName);
+    }
+    else {
+        users.put(userId, new User(userName));
+    }
 }
 ```
 
@@ -255,9 +309,9 @@ if(conditional1
 
 6.9 Be sure to always use `@param`, `@return`, and `@throws` for JavaDoc comments if applicable. (Often, `@param` and `@return` is automatically populated when you start a JavaDoc comment. `@throws` may not be, however.)
 
-* `@param` is used to explain what a parameter represents
-* `@return` explains what a method returns
-* `@throws` explains what exceptions a method can throw and why they are thrown
+* `@param` is used to explain what a parameter represents.
+* `@return` explains what a method returns.
+* `@throws` explains what exceptions a method can throw and why they are thrown.
 
 6.10 The parameters should be listed in the order the parameters are taken into the method (done automatically by IntelliJ).
 
@@ -268,7 +322,7 @@ if(conditional1
 ```java
 //Good (Note how the description of the method is generic)
 /**
- * Returns the full name of a person
+ * Returns the full name of a person.
  *
  * @param firstName     The first name of a person
  * @param middleInitial The middle initial of a person
@@ -277,7 +331,6 @@ if(conditional1
  * @throws NullPointerException Thrown if firstName or lastName is null
  */
 public static String name(final String firstName, final Character middleInitial, final String lastName) {
-    //Throw NullPointerException if firstName or lastName is null
     Objects.requireNonNull(firstName);
     Objects.requireNonNull(lastName);
     
@@ -325,7 +378,7 @@ Object myObj = new Object(new Object2(myObj3));
 
 8.2 Do not use the `static` imports of methods.
 
-8.3 Do NOT use wildcard imports. (e.g. Do not do import `java.util.*`.)
+8.3 Do NOT use wildcard imports. For example, do not do import `java.util.*`.
 
 ## 9. Sleeping
 9.1 Use `TimeUnit` sleep methods over `Thread.sleep()` due to readability.
@@ -342,7 +395,7 @@ Object myObj = new Object(new Object2(myObj3));
 
 10.3 Local variables that never have their value changed should be declared `final`, including in for-each loops.
 
-(The above is checked by the CheckStyle profile below when run, though it tries to always make parameters final. If a parameter is modified in the method, then you may ignore the CheckStyle error that comes up.)
+The above is checked by the CheckStyle profile below when run, though it tries to always make parameters final. If a parameter is modified in the method, then you may ignore the CheckStyle error that comes up.
 
 ## 11. Lambda Expressions
 
@@ -374,7 +427,7 @@ public static int productIntList(final List<Integer> lst) {
 }
 ```
 
-11.3 Single-parameter lambdas should not have parentheses unless type information is required
+11.3 Single-parameter lambdas should not have parentheses unless type information is required.
 
 ```java
 //Bad
@@ -416,16 +469,7 @@ public static List<Double> weirdFunction(final List<Integer> lst) {
     return lst.stream().map(v -> Math.sqrt(Math.pow(v - 10, 3))).collect(Collectors.toList());
 }
 
-//Better but not good
-public static List<Double> weirdFunction(final List<Integer> lst) {
-    return lst.stream().map(v -> {
-        final int minusTen = v - 10;
-        final double cubed = Math.pow(v, 3);
-        return Math.sqrt(cubed);
-    }).collect(Collectors.toList());
-}
-
-//Good
+//Good (may alternatively be better to extract above function and use it in the mapping instead if it is more cohesive)
 public static List<Double> weirdFunction(final List<Integer> lst) {
     return lst.stream()
         .map(v -> v - 10)
@@ -466,9 +510,9 @@ void testSwapSameIndex() {
 
 ```
 
-12.4 A testing class should be package-private and final (e.g. `final class ClassNameTest`)
+12.4 A testing class should be package-private and final (e.g. `final class ClassNameTest`).
 
-12.5 A testing class should have a private constructor with no arguments and no constructor body to prevent instantiation (e.g. `private ClassName() {}`)
+12.5 A testing class should have a private constructor with no arguments and no constructor body to prevent instantiation (e.g. `private ClassName() {}`).
 
 12.6 Tests should not involve random elements. Rather, tests should be specifically chosen to account for general and edge cases with a decent breadth across possible situations.
 
@@ -568,59 +612,59 @@ public Person(int age) {
 
 To add the code style profile to a project, do the following:
 
-1. Download the above code style profile to any location of your choice
-2. Open IntelliJ IDEA
-3. Open the project to which you wish to add the profile
+1. Download the above code style profile to any location of your choice.
+2. Open IntelliJ IDEA.
+3. Open the project to which you wish to add the profile.
 4. In the menu bar, do the following:
-* On Windows and Ubuntu, go to File → Settings
-* On macOS, go to IntelliJ IDEA → Preferences
-5. Go to Editor → Code Style → Java
-6. In the "Scheme" field dropdown, change the scheme to "Project"
-7. Click the cog to the right of the "Scheme" field, click "Import Scheme," and click "IntelliJ IDEA code style XML"
-8. Navigate to the profile you downloaded in step 1, and select it for importing
-9. Once it has been imported, click "OK"
+* On Windows and Ubuntu, go to File → Settings.
+* On macOS, go to IntelliJ IDEA → Preferences.
+5. Go to Editor → Code Style → Java.
+6. In the "Scheme" field dropdown, change the scheme to "Project".
+7. Click the cog to the right of the "Scheme" field, click "Import Scheme," and click "IntelliJ IDEA code style XML".
+8. Navigate to the profile you downloaded in step 1, and select it for importing.
+9. Once it has been imported, click "OK".
 
-[Here is the CheckStyle profile that can be used in IntelliJ](../blob/master/Nikunj%20Checks.xml)
+[Here is the CheckStyle profile that can be used in IntelliJ.](../blob/master/Nikunj%20Checks.xml)
 
 To add the CheckStyle profile to a project, do the following:
 
-1. Download the above CheckStyle profile to any location of your choice
-2. Open IntelliJ IDEA
+1. Download the above CheckStyle profile to any location of your choice.
+2. Open IntelliJ IDEA.
 3. In the menu bar, do the following:
-* On Windows and Ubuntu, go to File → Settings
-* On macOS, go to IntelliJ IDEA → Preferences
-4. Go to Plugins
-5. Select the "Marketplace" tab
-6. Search CheckStyle-IDEA
-7. If applicable, click "Search in Marketplace"
-8. Click the "Install" button on the plugin that comes up by Jamie Shiell with over 3.7M downloads
-9. Click OK, and restart your IDE
-10. Repeat step 2
-11. Open the project to which you wish to add the profile
-12. Go to Tools → Checkstyle
-13. Click the checkbox "Treat Checkstyle errors as warnings"
-14. Click the + button directly underneath "Configuration File"
-15. Put "Nikunj Checks" without quotes into the Description box
-16. Click the "Browse" button, navigate to the file downloaded in step 1, and select it for importing
-17. Click the "Next" button
-18. Click the "OK" button in the pop-up window once it says that no errors have been found
-19. Click the "OK" button in the preferences/settings window
+    * On Windows and Ubuntu, go to File → Settings.
+    * On macOS, go to IntelliJ IDEA → Preferences.
+4. Go to Plugins.
+5. Select the "Marketplace" tab.
+6. Search CheckStyle-IDEA.
+7. If applicable, click "Search in Marketplace".
+8. Click the "Install" button on the plugin that comes up by Jamie Shiell with over 3.7M downloads.
+9. Click OK, and restart your IDE.
+10. Repeat step 2.
+11. Open the project to which you wish to add the profile.
+12. Go to Tools → Checkstyle.
+13. Click the checkbox "Treat Checkstyle errors as warnings".
+14. Click the + button directly underneath "Configuration File".
+15. Put "Nikunj Checks" without quotes into the Description box.
+16. Click the "Browse" button, navigate to the file downloaded in step 1, and select it for importing.
+17. Click the "Next" button.
+18. Click the "OK" button in the pop-up window once it says that no errors have been found.
+19. Click the "OK" button in the preferences/settings window.
 
-[Here is the Inspections profile that can be used in IntelliJ](../blob/master/Nikunj%20Inspections.xml)
+[Here is the Inspections profile that can be used in IntelliJ.](../blob/master/Nikunj%20Inspections.xml)
 
 To add the inspections profile to a project, do the following:
 
-1. Download the above inspections profile to any location of your choice
-2. Open IntelliJ IDEA
-3. Open the project to which you wish to add the profile
+1. Download the above inspections profile to any location of your choice.
+2. Open IntelliJ IDEA.
+3. Open the project to which you wish to add the profile.
 4. In the menu bar, do the following:
-* On Windows and Ubuntu, go to File → Settings
-* On macOS, go to IntelliJ IDEA → Preferences
-5. Go to Editor → Inspections
-6. In the "Profile" field dropdown, change the profile to "Project Default"
-7. Click the cog to the right of the "Scheme" field, and click "Import Profile"
-8. Navigate to the profile you downloaded in step 1, and select it for importing
-9. Once it has been imported, click "OK"
+    * On Windows and Ubuntu, go to File → Settings.
+    * On macOS, go to IntelliJ IDEA → Preferences.
+5. Go to Editor → Inspections.
+6. In the "Profile" field dropdown, change the profile to "Project Default".
+7. Click the cog to the right of the "Scheme" field, and click "Import Profile".
+8. Navigate to the profile you downloaded in step 1, and select it for importing.
+9. Once it has been imported, click "OK".
 
 Note that the above profiles are **NOT** a substitute for the formatting specified above.
 
