@@ -19,6 +19,8 @@ Here are the conventions used and examples of them:
 
 1.4 All branch names should use kebab-case like in (4).
 
+1.4a Depending on the project and its complexity, you may add your username or the type of content available in the branch (e.g. nik312123/hello-world, nik312123/feature/hello-world, or nik312123/bug/hello-world).
+
 (1.1 – 1.3 is checked by the CheckStyle profile below.)
 
 1.5 In code, acronyms should be treated as words. For example:
