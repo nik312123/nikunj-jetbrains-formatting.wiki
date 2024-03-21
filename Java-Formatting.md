@@ -580,33 +580,9 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
 
 14.5 If you use `Scanner` or another construct related to I/O, close it where applicable (e.g. `Scanner.close()`).
 
-14.6 The keyword `this` should not be overused. Use it only when [necessary](https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html). (Essentially, only use it in constructors, getters, setters, and if it is required to pass the current object. Only use it in those if the parameters are named the same as the fields.)
+14.6 The keyword `this` should be used where possible to drive clarity when referencing instance fields and instance methods.
 
 14.7 In the constructor of a class, do not pass `this` to any methods.
-
-14.8 In constructors and setters, use the field's name as the input, and use `this.[fieldName]` when setting the field.
-
-```java
-//Bad
-void setAge(int a) {
-    age = a;
-}
-
-//Bad
-public Person(int a) {
-    age = a;
-}
-
-//Good
-void setAge(int age) {
-    this.age = age;
-}
-
-//Good
-public Person(int age) {
-    this.age = age;
-}
-```
 
 ## Adding Profiles
 
