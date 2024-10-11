@@ -227,7 +227,7 @@ def example() -> int:
         return y
 
 
-# More acceptable (and preferred over the previous example)
+# Somewhat more acceptable
 def example() -> int:
     if conditional:
         return x
@@ -345,6 +345,7 @@ def binary_search_guess_number(start: int, end: int) -> Optional[Tuple[int, int]
     
     while start <= end:
         num_guesses += 1
+        
         # Note: I am aware of //, but I use this to ensure that the result rounds towards 0 instead of -inf
         mid = int((start + end) / 2)
         
@@ -517,7 +518,8 @@ def double_lst(lst: List[int]) -> List[int]:
     return [2 * el for el in lst]
 
 
-# Good
+# Decent but not more beneficial than the above
+# map can be more beneficial when you want to delay computation
 def double_lst(lst: List[int]) -> List[int]:
     return list(map(lambda el: 2 * el, lst))
 
@@ -557,7 +559,7 @@ for i, el in enumerate(lst):
 
 # Bad
 def print_greeting(name: str) -> None:
-    print("Why, hello there,", name, ".", name, "is a fantastic name!")
+    print("Why, hello there, " + name + ". " + name + " is a fantastic name!")
 
 
 # Good
@@ -580,7 +582,7 @@ def miles_per_hour_to_centimeters_per_minute(mph: float) -> float:
     return mph * 1609 * 100 / 60
 
 
-# Good
+# Good (though, these constants should likely be defined as global constants)
 def miles_per_hour_to_centimeters_per_minute(mph: float) -> float:
     meters_in_mile = 1609
     centimeters_in_meter = 100
