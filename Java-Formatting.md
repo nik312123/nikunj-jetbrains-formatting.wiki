@@ -59,16 +59,16 @@ The provided code style profile takes care of the majority of spacing-related co
 2.1 However, you must ensure that you have reasonable line breaks in code for human readability.
 
 ```java
-//Good
+// Good
 public void draw(final Graphics g) {
     final Graphics2D g2d = (Graphics2D) g.create();
     g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
     
-    //Fills the background portion of the health bar
+    // Fills the background portion of the health bar
     g2d.setColor(back);
     g2d.fill(this);
     
-    //Fills the foreground of the health bar, depending on how much health is remaining
+    // Fills the foreground of the health bar, depending on how much health is remaining
     g2d.setColor(front);
     if(horizontal)
         filledRect.width = width * healthNumber;
@@ -77,14 +77,14 @@ public void draw(final Graphics g) {
     g2d.fill(filledRect);
 }
 
-//Less than ideal
+// Less than ideal
 public void draw(final Graphics g) {
     final Graphics2D g2d = (Graphics2D) g.create();
     g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-    //Fills the background portion of the health bar
+    // Fills the background portion of the health bar
     g2d.setColor(back);
     g2d.fill(this);
-    //Fills the foreground of the health bar, depending on how much health is remaining
+    // Fills the foreground of the health bar, depending on how much health is remaining
     g2d.setColor(front);
     if(horizontal)
         filledRect.width = width * healthNumber;
@@ -100,12 +100,12 @@ For the most part, the provided code style profile takes care of the majority of
 3.1 For simple one-line statements, however, the brackets should still be included, and the brackets should be on lines independent from the code. This mainly applies to conditionals (`if`, `else if`, `else`) and loops (`while`, `for`).
 
 ```java
-//Good
+// Good
 if(x) {
     statement;
 }
 
-//Bad
+// Bad
 if(x)
     statement;
 if(x) statement;
@@ -116,25 +116,25 @@ if(x) {statement;}
 3.2 For multi-line statements with parentheses, align the parentheses to the corresponding indentation level for clarity.
 
 ```java
-//Bad
+// Bad
 Assertions.fail(
     "Unable to create test_opl_more_seats_than_candidates_audit_actual.txt or test_opl_more_seats_than_candidates_report_actual.txt");
 
-//Bad
+// Bad
 Assertions.fail(
                 "Unable to create test_opl_more_seats_than_candidates_audit_actual.txt or test_opl_more_seats_than_candidates_report_actual.txt");
 
-//Good
+// Good
 Assertions.fail(
     "Unable to create test_opl_more_seats_than_candidates_audit_actual.txt or test_opl_more_seats_than_candidates_report_actual.txt"
 );
 
-//Bad
+// Bad
 final InstantRunoffSystem instantRunoffSystem = (InstantRunoffSystem) Assertions.assertDoesNotThrow(() ->
     VotingStreamParser.parse(new InputStream[] {inputStream1, inputStream2, inputStream3}, new String[] {inputPath1, inputPath2,
         inputPath3}, NULL_OUTPUT, NULL_OUTPUT, HEADER_SYSTEM_MAP));
 
-//Good
+// Good
 final InstantRunoffSystem instantRunoffSystem = (InstantRunoffSystem) Assertions.assertDoesNotThrow(() ->
     VotingStreamParser.parse(
         new InputStream[] {inputStream1, inputStream2, inputStream3},
@@ -145,13 +145,13 @@ final InstantRunoffSystem instantRunoffSystem = (InstantRunoffSystem) Assertions
     )
 );
 
-//Bad
+// Bad
 Assertions.assertDoesNotThrow(() -> CompareInputStreams.compareFiles(
     new FileInputStream(expectedAudit),
     new FileInputStream(auditOutputPath))
 );
 
-//Good
+// Good
 Assertions.assertDoesNotThrow(() -> CompareInputStreams.compareFiles(
     new FileInputStream(expectedAudit),
     new FileInputStream(auditOutputPath)
@@ -168,7 +168,7 @@ Assertions.assertDoesNotThrow(() -> CompareInputStreams.compareFiles(
 4.3 The ternary operator should not be nested.
 
 ```java
-//Somewhat acceptable
+// Somewhat acceptable
 public static type example() {
     if(conditional) {
         return x;
@@ -178,7 +178,7 @@ public static type example() {
     }
 }
 
-//Acceptable (and preferred over the previous example)
+// Somewhat more acceptable
 public static type example() {
     if(conditional) {
         return x;
@@ -186,17 +186,27 @@ public static type example() {
     return y;
 }
 
-//Acceptable
+// Acceptable
 public static type example() {
     return conditional1 && (conditional2 || conditional3);
 }
 
-//Only acceptable if x and y are both simple, easy-to-read statements
+// Only acceptable if x and y are both simple, easy-to-read statements
 public static type example() {
     return conditional ? x : y;
 }
 
-//Unacceptable (nested ?: syntax is bad, only a maximum of one should be used)
+/*
+ * Acceptable if x and y need to be on separate lines as longer statements but should
+ * be if/else if the statements are still too long or require multiple lines
+ */
+public static type example() {
+    return conditional
+        ? x
+        : y;
+}
+
+// Unacceptable (nested ?: syntax is bad, only a maximum of one should be used)
 public static type example() {
     return conditional1 ? x : (conditional2 ? y : z);
 }
@@ -205,7 +215,7 @@ public static type example() {
 4.4 Reduce nesting where applicable. See [this video](https://www.youtube.com/watch?v=CFRhGnuXG-4) for reference.
 
 ```java
-//Bad
+// Bad
 public static void addUser(final String userString) {
     final String[] userIdAndName = userString.split(":");
     
@@ -231,7 +241,7 @@ public static void addUser(final String userString) {
     }
 }
 
-//Good
+// Good
 public static void addUser(final String userString) {
     final String[] userIdAndName = userString.split(":");
     
@@ -265,16 +275,16 @@ public static void addUser(final String userString) {
 5.3 Putting conditions on multiple lines where one line should suffice is unacceptable.
 
 ```java
-//Acceptable if conditionals are not too long
+// Acceptable if conditionals are not too long
 if(conditional1 && conditional2 || conditional3) {
-    //code
+    // Code
 }
 
-//Acceptable if conditionals are too long to fit on a line
+// Acceptable if conditionals are too long to fit on a line
 if(conditional1
    && conditional2
    || conditional3) {
-    //code
+    // Code
 }
 ```
 
@@ -283,18 +293,18 @@ if(conditional1
 
 6.2 Single-line comments should be **on their own line** rather than to the right of a statement.
 
-6.3 Single-line comments should not have a space after the double slash.
+6.3 Single-line comments should have a space after the double slash.
 
 6.4 Multiline comments should be written like the following:
 
 ```java
-//Good
+// Good
 /*
  * Pretend that this is a very long comment
  * that has to span multiple lines
  */
 
-//Bad
+// Bad
 /*
    Pretend that this is a very long comment
    that has to span multiple lines
@@ -303,9 +313,9 @@ if(conditional1
 
 6.5 Do not add comments if the code is easily understandable from a glance (prevents comment spam).
 
-6.6 Do add comments where the code may not be decipherable at first glance to a developer who has not seen the codebase before.
+6.6 Do add comments where the code may not be decipherable to a reasonably-experienced developer or does something that seems peculiar without context.
 
-6.7 Prefer capitalizing the starting letter of phrases in comments where applicable (e.g. `//Regex to match an integer` instead of `//regex to match an integer`)
+6.7 Prefer capitalizing the starting letter of phrases in comments where applicable (e.g. `// Regex to match an integer` instead of `// regex to match an integer`)
 
 6.8 Use JavaDoc comments `/**` `*/` to documenting all class fields, all methods, all classes, and all constructors.
 
@@ -322,7 +332,7 @@ if(conditional1
 6.12 Also, the spacing after the `@param` tags should align their corresponding descriptions (done by the code style profile when applied).
 
 ```java
-//Good (Note how the description of the method is generic)
+// Good (Note how the description of the method is generic)
 /**
  * Returns the full name of a person.
  *
@@ -342,35 +352,35 @@ public static String name(final String firstName, final Character middleInitial,
     return String.format("%s %c. %s", firstName, middleInitial, lastName);
 }
 
-//Bad
+// Bad
 /**
  * Returns the full name of a person
  */
 public static String name(final String firstName, final Character middleInitial, final String lastName) {
-    Objects.requireNonNull(firstName); //Comment
+    Objects.requireNonNull(firstName); // Comment
     Objects.requireNonNull(lastName);
     
-    //Let's put another here!
+    // Let's put another here!
     if(middleInitial == null) {
         return firstName + " " + lastName;
     }
-    return String.format("%s %c. %s", firstName, middleInitial, lastName); //Commenting is fun
-} //Comments everywhere!
+    return String.format("%s %c. %s", firstName, middleInitial, lastName); // Commenting is fun
+} // Comments everywhere!
 ```
 
 ## 7. Chaining Objects
 7.1 Simply put, do not have more than two levels of object creation nested.
 
 ```java
-//Bad
+// Bad
 Object1 myObj = new Object1(new Object2(new Object3(1, 5)));
 
-//Good
+// Good
 Object3 myObj3 = new Object3(1, 5);
 Object2 myObj2 = new Object2(myObj3);
 Object myObj = new Object(myObj2);
 
-//Good as long as it is reasonably readable
+// Good as long as it is reasonably readable
 Object3 myObj3 = new Object3(1, 5);
 Object myObj = new Object(new Object2(myObj3));
 ```
@@ -378,9 +388,9 @@ Object myObj = new Object(new Object2(myObj3));
 ## 8. Imports
 8.1 The import order isn't important. Let your IDE handle it when formatting.
 
-8.2 Do not use the `static` imports of methods.
+8.2 Do not use static imports.
 
-8.3 Do NOT use wildcard imports. For example, do not do import `java.util.*`.
+8.3 Do NOT use wildcard imports (e.g. `java.util.*`).
 
 ## 9. Sleeping
 9.1 Use `TimeUnit` sleep methods over `Thread.sleep()` due to readability.
@@ -404,12 +414,12 @@ The above is checked by the CheckStyle profile below when run, though it tries t
 11.1 Do not recreate lambda expressions for functions that already exist (e.g. `Integer::compareTo`). IntelliJ will often tell you if this is the case.
 
 ```java
-//Bad
+// Bad
 public static int sumIntList(final List<Integer> lst) {
     return lst.stream().reduce(0, (n1, n2) -> n1 + n2);
 }
 
-//Good
+// Good
 public static int sumIntList(final List<Integer> lst) {
     return lst.stream().reduce(0, Integer::sum);
 }
@@ -418,12 +428,12 @@ public static int sumIntList(final List<Integer> lst) {
 11.2 Do not add type information to lambdas unless required.
 
 ```java
-//Bad
+// Bad
 public static int productIntList(final List<Integer> lst) {
     return lst.stream().reduce(0, (Integer n1, Integer n2) -> n1 * n2);
 }
 
-//Good
+// Good
 public static int productIntList(final List<Integer> lst) {
     return lst.stream().reduce(0, (n1, n2) -> n1 * n2);
 }
@@ -432,12 +442,12 @@ public static int productIntList(final List<Integer> lst) {
 11.3 Single-parameter lambdas should not have parentheses unless type information is required.
 
 ```java
-//Bad
+// Bad
 public static List<Character> intStreamToCharStream(final List<Integer> lst) {
     return lst.stream().map((v) -> (char) v.intValue()).collect(Collectors.toList());
 }
 
-//Good
+// Good
 public static List<Character> intStreamToCharStream(final List<Integer> lst) {
     return lst.stream().map(v -> (char) v.intValue()).collect(Collectors.toList());
 }
@@ -446,7 +456,7 @@ public static List<Character> intStreamToCharStream(final List<Integer> lst) {
 11.4 If the return for a lambda can be made in one simple statement, then do not use brackets. Conversely, if a lambda expression can be made in one very complex or long statement, then breaking it down with brackets or into separate operations is preferred.
 
 ```java
-//Bad
+// Bad
 public static int productIntList(final List<Integer> lst) {
     return lst.stream().reduce(0, (n1, n2) -> {
         final int result = n1 * n2;
@@ -454,24 +464,24 @@ public static int productIntList(final List<Integer> lst) {
     });
 }
 
-//Bad
+// Bad
 public static int productIntList(final List<Integer> lst) {
     return lst.stream().reduce(0, (n1, n2) -> {
         return n1 * n2;
     });
 }
 
-//Good
+// Good
 public static int productIntList(final List<Integer> lst) {
     return lst.stream().reduce(0, (n1, n2) -> n1 * n2);
 }
 
-//Bad
+// Bad
 public static List<Double> weirdFunction(final List<Integer> lst) {
     return lst.stream().map(v -> Math.sqrt(Math.pow(v - 10, 3))).collect(Collectors.toList());
 }
 
-//Good (may alternatively be better to extract above function and use it in the mapping instead if it is more cohesive)
+// Good (may alternatively be better to extract above function and use it in the mapping instead if it is more cohesive)
 public static List<Double> weirdFunction(final List<Integer> lst) {
     return lst.stream()
         .map(v -> v - 10)
@@ -502,7 +512,7 @@ public static <E> void swap(final E[] arr, final int idx1, final int idx2) {
 Let us say that we wish to confirm that swapping an element with itself results in the same list. Here might be what the test method looks like:
 
 ```java
-//Tests that the swap function works correctly when using the same index twice
+// Tests that the swap function works correctly when using the same index twice
 @Test
 void testSwapSameIndex() {
     final Integer[] arr = new Integer[] {1, 2, 3, 4, 5};
@@ -527,7 +537,7 @@ void testSwapSameIndex() {
 13.1 If a miscellaneous constant or computed value exists and its purpose would be clearer if stored in an appropriately-named variable, store it in the appropriately-named variable.
 
 ```java
-//Bad
+// Bad
 public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, final int leftIdx, final int rightIdx) {
     for(int i = (rightIdx - leftIdx) / 2 + leftIdx - 1; i >= leftIdx; --i) {
         heapifyDown(arr, comparator, leftIdx, rightIdx, i);
@@ -539,7 +549,7 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
     }
 }
 
-//Good
+// Good
 public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, final int leftIdx, final int rightIdx) {
     final int midIndex = (rightIdx - leftIdx) / 2 + leftIdx;
     
@@ -552,6 +562,19 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
         heapifyDown(arr, comparator, leftIdx, i, leftIdx);
     }
 }
+
+// Bad
+public static double metersToFeet(final double meters) {
+    return meters * 5280 / 1609;
+}
+
+// Good
+private static int FEET_PER_MILE = 5280;
+private static int METERS_PER_MILE = 1609;
+
+public static double metersToFeet(final double meters) {
+    return meters * FEET_PER_MILE / METERS_PER_MILE;
+}
 ```
 
 ## 13. Miscellaneous
@@ -560,13 +583,15 @@ public static <E> void heapSort(final E[] arr, final Comparator<E> comparator, f
 
 13.2 If you override the `equals()` method in your class, always check for whether an argument is `null`.
 
+13.3 If you override the `equals()` method in your class, always check for whether the argument is equal to the current instance.
+
 13.4 If you override the `equals()` method in your class, always check for whether an argument is an instance of the current class (or a superclass).
 
-13.5 If you override the `equals()` method in your class, always check that the fields being used in the equality check are nonnull. The exceptions are primitive fields and fields that are never null due to how the constructor for the class is made.
+13.5 If you override the `equals()` method in your class, always check that the fields being used in the equality check are nonnull or that nullity is accounted for in the checks.
 
 13.6 If `equals()` is overridden for a class, then `hashcode()` must also be overwritten. (IntelliJ has some very nice ways of automatically generating `equals()` and `hashcode()`, though some of the above formatting rules will need to be applied to the generated methods to maintain formatting integrity.)
 
-13.7 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument (and vice versa).
+13.7 If a class implements `Comparable`, `compareTo()` method must return `0` if and only if `equals()` returns `true` for the same argument.
 
 ## 14. Other
 
